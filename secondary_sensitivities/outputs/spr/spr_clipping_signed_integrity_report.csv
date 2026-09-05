@@ -1,0 +1,8 @@
+check,status
+126 partitions retained in registry,PASS
+96-reader starting universe frozen,PASS
+raw slopes preserved before clipping,PASS
+profile denominator uses three valid slopes,PASS
+invalid profiles isolated to P001,PASS
+exact trend-endpoint pair excluded,PASS
+shared inherited permutation and bootstrap seeds,PASS

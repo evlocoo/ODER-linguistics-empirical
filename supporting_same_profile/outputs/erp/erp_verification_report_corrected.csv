@@ -1,0 +1,8 @@
+claim,artifact,result,status
+Canonical ERP coupling,live: SPEC_RESULTS; erp_subject_metrics.csv; 03_canonical_scatter.png,r = 0.617,PASS
+Operator-family robustness,live: SPEC_RESULTS,"1,400 independent pairs; median r = 0.601; sign preservation = 100.0%",PASS
+Amplitude dissociation,live: AMP_RESULTS,canonical partial r = 0.611,PASS
+Observer-pairing family null,live: FAMILY_SUMMARY,"real 100.0% vs null 50.1%; corrected p(sign)=0.0996, p(Pearson)=0.0002, p(Spearman)=0.0002",CHECK
+Pooling diagnostic,POOL live object; 08_pooling.png,gross effect preserved = True; observer relation after pooling = undefined (single pooled waveform -> one scalar pair; across-participant covariance removed by construction),PASS
+Operator desynchronization,live: DESYNC_LEVELS,median desync r at +/-250 ms = 0.005,PASS
+Linear temporal-gradient erasure,erp_window_sensitivity.csv,strict-window median r=0.638->0.010 under detrend; top desync median=-0.028->-0.063,PASS

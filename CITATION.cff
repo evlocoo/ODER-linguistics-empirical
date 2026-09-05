@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use these computational artifacts, cite the associated paper and this release."
+title: "Relational Observability of Semantic Timing: What Pooling Erases and Temporal Compression Preserves"
+type: software
+version: 1.0.0
+authors:
+  - family-names: "Cooper"
+    given-names: "Evlondo"
+    name-suffix: "III"
+    orcid: "https://orcid.org/0009-0003-7322-518X"
+license: MIT
+keywords:
+  - semantic timing
+  - event-related potentials
+  - self-paced reading
+  - observer-indexed analysis
+  - reproducible research
+

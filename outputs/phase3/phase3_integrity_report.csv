@@ -1,0 +1,13 @@
+check,result,status
+Frozen protocol artifacts loaded,True,PASS
+Inherited input hashes match,True,PASS
+Resolution ladder exact,native|20|10|5|3|2,PASS
+Shared subject permutations,5000 iterations x 6 resolutions,PASS
+Permutation mappings exported,200000,PASS
+Shared observer bootstraps,2000 iterations x 6 resolutions,PASS
+Bootstrap subject draws exported,80000,PASS
+Repeated trial splits,200 x 6,PASS
+Operator eligibility unchanged,96 rows; 60 eligible,PASS
+No silent exclusions,48 explicit exclusion rows,PASS
+Required figures generated,5,PASS
+Clean-kernel execution reached final integrity block,True,PASS

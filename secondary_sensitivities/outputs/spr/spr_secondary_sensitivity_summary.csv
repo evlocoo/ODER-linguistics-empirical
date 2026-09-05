@@ -1,0 +1,3 @@
+analysis,starting_readers,scored_partitions,unscored_partitions,specifications,median_fisher_z,median_signed_r,sign_preservation_pct,n_partition_specifications,common_reader_n_min,common_reader_n_max,bootstrap_ci_low_signed_r,bootstrap_ci_high_signed_r,pairing_probability,sign_preservation_probability
+signed_safe,96,125,1,6,0.5380253979412877,0.4914918117492471,100.0,750,96,96,0.40733465706909294,0.5768124059899034,0.0001999600079984003,0.022795440911817635
+no_clipping_subset,96,125,1,10,0.20864823629649593,0.205672277706691,94.24,1250,31,33,0.04435458008048344,0.3626805501668292,0.0001999600079984003,0.0003999200159968006

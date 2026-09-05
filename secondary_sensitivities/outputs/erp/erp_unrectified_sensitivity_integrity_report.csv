@@ -1,0 +1,5 @@
+check,status
+unrectified surface removes only zero rectification,PASS
+shared inherited bootstrap and permutation seeds,PASS
+signed-safe family excludes positive-mass operators,PASS
+paired rectified comparison exported,PASS

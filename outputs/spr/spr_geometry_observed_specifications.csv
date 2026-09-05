@@ -1,0 +1,11 @@
+spec_id,pearson_r,signed_pearson_r
+log:spillover_ratio:CostConcentration,-0.031991825710677546,0.031991825710677546
+log:lag_weighted_allocation:CostConcentration,-0.0615695935225979,0.0615695935225979
+log:peak_lag:CostConcentration,-0.12538386467556492,0.12538386467556492
+log:peak_lag:CurrentTokenConcentration,-0.6653357435497265,0.6653357435497265
+log:peak_lag:late_minus_early_cost,0.5582012461684263,0.5582012461684263
+raw:spillover_ratio:CostConcentration,0.023215465655751548,-0.023215465655751548
+raw:lag_weighted_allocation:CostConcentration,-0.0902572499820069,0.0902572499820069
+raw:peak_lag:CostConcentration,-0.07489377873280173,0.07489377873280173
+raw:peak_lag:CurrentTokenConcentration,-0.7023353246982779,0.7023353246982779
+raw:peak_lag:late_minus_early_cost,0.5776572475626564,0.5776572475626564

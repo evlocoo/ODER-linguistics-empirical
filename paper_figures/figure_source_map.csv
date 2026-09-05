@@ -1,0 +1,12 @@
+paper_figure,source,assembly
+appendix_phase3_operator_heatmap.png,outputs/phase3/erp_phase3_operator_family_results.csv,CSV-driven heatmap
+figure_5_spr_geometry_null.png,outputs/spr/figures/02_spr_location_concentration_null.png,exact file copy
+primary/erp_crossfit_stability.png,outputs/erp/figures/01_erp_crossfit_stability.png,exact file copy
+primary/erp_desynchronization.png,supporting_same_profile/outputs/erp/figures/09_desync_curve.png,exact file copy
+primary/erp_identifiability.png,outputs/phase3/figures/03_reliability_identifiability.png,exact file copy
+primary/erp_pooling.png,supporting_same_profile/outputs/erp/figures/08_pooling.png,exact file copy
+primary/erp_rectified_resolution_ladder.png,outputs/phase3/figures/01_resolution_ladder_crossfit.png,exact file copy
+primary/spr_clipped_family.png,outputs/spr/figures/01_spr_family_crossfit_distribution.png,exact file copy
+secondary/erp_native_vs_three_bin_focal.png,outputs/phase3/erp_phase3_resolution_summary.csv | outputs/phase3/erp_phase3_frozen_contrast_summary.csv | secondary_sensitivities/outputs/erp/erp_unrectified_resolution_summary.csv | secondary_sensitivities/outputs/erp/erp_unrectified_frozen_contrast_summary.csv,CSV-driven composite
+secondary/erp_unrectified_resolution_ladder.png,secondary_sensitivities/outputs/erp/figures/01_resolution_ladder_crossfit.png,exact file copy
+secondary/spr_signed_allocation_and_surface_comparison.png,secondary_sensitivities/outputs/spr/spr_signed_safe_crossfit_results.csv | secondary_sensitivities/outputs/spr/spr_secondary_sensitivity_summary.csv | outputs/spr/spr_crossfit_family_summary.csv,CSV-driven composite

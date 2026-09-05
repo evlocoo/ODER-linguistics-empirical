@@ -1,0 +1,4 @@
+analysis,number_of_readers,common_reader_n_min,common_reader_n_max,scored_partitions,specifications,family_median_signed_r,bootstrap_ci_low,bootstrap_ci_high,pairing_probability,sign_preservation,clipping_exposure,scientific_status
+original_clipped_family,96,96,96,125,10,0.1031762619370084,-0.0263911672153455,0.2968425447741455,0.0161967606478704,88.88000000000001,active,primary_locked
+signed_safe_family,96,96,96,125,6,0.4914918117492471,0.40733465706909294,0.5768124059899034,0.0001999600079984003,100.0,none,secondary_sensitivity
+no_clipping_subset_family,96,31,33,125,10,0.205672277706691,0.04435458008048344,0.3626805501668292,0.0001999600079984003,94.24,inactive_selected_profiles,selected_profile_diagnostic

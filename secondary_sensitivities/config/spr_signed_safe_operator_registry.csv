@@ -1,0 +1,5 @@
+timing_metric,localization_metric,predicted_sign,eligible,dependency_class,reason
+signed_peak_lag,signed_late_minus_early_allocation,1,True,formula_distinct,discrete maximum location versus signed mean allocation contrast
+signed_peak_lag,signed_endpoint_contrast,1,True,formula_distinct,discrete maximum location versus signed endpoint difference
+signed_lag_trend,signed_late_minus_early_allocation,1,True,formula_distinct,endpoint slope versus three-position late-minus-early allocation
+signed_lag_trend,signed_endpoint_contrast,1,False,exact_algebraic_dependence,three-point OLS trend equals endpoint contrast divided by two

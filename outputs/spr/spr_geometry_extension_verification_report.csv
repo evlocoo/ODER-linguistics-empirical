@@ -1,0 +1,8 @@
+claim,artifact,result,status
+Frozen ten-spec SPR cross-fit registry,spr_crossfit_operator_registry.csv,5 pairs x 2 transforms,PASS
+All complementary story partitions constructed,spr_crossfit_partition_registry.csv,126,PASS
+Reader-side story and token coverage exported,spr_crossfit_reader_story_token_coverage.csv,22680 reader-partition rows,PASS
+Common-stratum partition/specification statistics exported,spr_crossfit_partition_specification_statistics.csv,1250 exact family-input rows,PASS
+SPR eligible-family cross-fitted coupling,spr_crossfit_family_summary.csv,median signed r=0.103; p=0.0162,CHECK
+SPR independent location-concentration null,spr_geometry_null_results.csv; spr_geometry_synthesis_diagnostics.csv,location direction and concentration radius reassigned independently,CHECK
+SPR alignment coherence,spr_alignment_coherence.csv,aligned=0.108; AUC=-4.190,CHECK

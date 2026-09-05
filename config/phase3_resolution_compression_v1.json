@@ -1,0 +1,94 @@
+{
+  "protocol_id": "ODER_ERP_RESOLUTION_COMPRESSION_V1",
+  "scientific_status": "primary_contrasts_frozen_before_phase3_execution_operator_family_release_audited",
+  "analysis_role": "disconfirmable_extension_not_robustness_exercise",
+  "source_of_truth": "corrected_phase2_erp_trial_level_pipeline",
+  "preserve_prior_artifacts": true,
+  "data_and_preprocessing": {
+    "dataset": "ERP CORE N400",
+    "raw_loader": "continuous_EEGLAB_set_fdt_direct_loader",
+    "subjects": "same_40_subjects_as_corrected_phase2",
+    "canonical_electrodes": ["FCz", "Cz", "CPz", "Pz"],
+    "polarity": "unexpected_minus_expected_then_to_nonnegative_neg_effect",
+    "epoch_seconds": [-0.2, 0.8],
+    "baseline_seconds": [-0.2, 0.0],
+    "analysis_window_seconds": [0.3, 0.5],
+    "early_window_seconds": [0.3, 0.38],
+    "late_window_seconds": [0.38, 0.5]
+  },
+  "trial_splits": {
+    "primary_seed": 2026071221,
+    "repeated_split_count": 200,
+    "repeated_split_seed_base": 2026071230,
+    "condition_stratified": true,
+    "compression_applied_independently_to_each_half": true
+  },
+  "resolution_ladder": ["native", 20, 10, 5, 3, 2],
+  "finite_bin_rule": {
+    "edges": "K_equal_duration_bins_anchored_exactly_at_300_and_500_ms",
+    "sample_membership": "left_closed_right_open_except_final_bin_right_closed",
+    "value": "mean_polarity_corrected_neg_effect_of_samples_in_bin",
+    "reconstruction": "replace_only_300_500_ms_samples_with_assigned_bin_mean; retain_outside_window",
+    "peak_latency": "mean_center_of_all_exactly_tied_maximum_mean_bins",
+    "tie_definition": "exact_float_equality_of_bin_means",
+    "early_late_boundary": "fixed_at_380_ms_with_crossing_bin_allocated_by_exact_duration",
+    "integral_metrics": "computed_analytically_from_piecewise_constant_bins"
+  },
+  "canonical_analysis": {
+    "timing": "peak_latency",
+    "localization": "late_minus_early_mean",
+    "primary_statistic": "bidirectional_Fisher_z_symmetric_Pearson",
+    "amplitude_control": "direction_specific_partial_correlation_controlling_both_half_amplitudes_then_Fisher_z_symmetric",
+    "secondary_statistic": "bidirectional_Fisher_z_symmetric_Spearman",
+    "observer_bootstraps": 2000,
+    "bootstrap_seed": 2026071222,
+    "shared_subject_permutations": 5000,
+    "permutation_seed": 2026071223,
+    "shared_draw_rule": "identical_subject_resample_or_permutation_at_every_resolution_within_iteration",
+    "finite_probability": "(b + 1) / (B + 1)"
+  },
+  "frozen_contrasts": {
+    "primary": {
+      "definition": "Fisher_z_native_symmetric_Pearson_minus_Fisher_z_K3_symmetric_Pearson",
+      "direction": "native_greater_than_K3",
+      "interval": "shared_subject_bootstrap_percentile_95",
+      "null": "shared_subject_pairing_permutation"
+    },
+    "secondary": {
+      "definition": "OLS_slope_of_symmetric_Fisher_z_on_log2_K_for_K_2_3_5_10_20",
+      "native_included": false,
+      "direction": "positive_slope_higher_resolution_greater_recovery",
+      "interval": "shared_subject_bootstrap_percentile_95",
+      "null": "shared_subject_pairing_permutation"
+    }
+  },
+  "operator_family": {
+    "source": "corrected_phase2_erp_operator_dependency_registry",
+    "all_declared_pairs_exported": true,
+    "headline_family_restricted_to_10_formula_distinct_pairs": true,
+    "no_replacement_operators": true,
+    "selective_survival_categories_descriptive_only": true
+  },
+  "diagnostics": {
+    "finite_subject_counts": true,
+    "distinct_metric_values": true,
+    "peak_tie_frequency": true,
+    "between_subject_variance": true,
+    "cross_half_reliability_non_load_bearing": true,
+    "compressed_native_metric_correlations": true,
+    "direction_specific_results": true,
+    "amplitude_controlled_results": true,
+    "repeated_split_distribution": true,
+    "all_exclusions_exported": true
+  },
+  "interpretation_rules": {
+    "attenuation_not_assumed": true,
+    "persistence_nonmonotonicity_strengthening_and_null_results_retained": true,
+    "positive_primary_contrast_supports_measurement_account": true,
+    "null_primary_contrast_does_not_explain_ERP_SPR_asymmetry": true,
+    "reversed_primary_contrast_counts_against_simple_compression_account": true,
+    "pass_means_computational_integrity_only": true,
+    "no_manuscript_edits": true,
+    "no_outcome_based_changes": true
+  }
+}

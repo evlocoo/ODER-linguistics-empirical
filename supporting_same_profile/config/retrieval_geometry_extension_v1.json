@@ -1,0 +1,55 @@
+{
+  "protocol_id": "ODER_RETRIEVAL_GEOMETRY_EXTENSION_V1",
+  "scientific_status": "frozen_before_extension_execution",
+  "verification_correction": {
+    "family_permutations": 5000,
+    "family_permutation_seed_erp": 2026071201,
+    "family_permutation_seed_spr": 2026071202,
+    "finite_permutation_correction": "(b + 1) / (B + 1)",
+    "observer_universe": "intersection_across_included_family_specifications",
+    "family_statistics": [
+      "percent_predicted_sign",
+      "median_signed_pearson",
+      "median_signed_spearman"
+    ]
+  },
+  "spr_crossfit": {
+    "story_partition_rule": "all_unique_unordered_5_of_10_complements",
+    "expected_partition_count": 126,
+    "direction_rule": "report_A_to_B_and_B_to_A_separately",
+    "symmetric_rule": "Fisher-z_average_of_directional_correlations",
+    "observer_bootstraps": 2000,
+    "observer_bootstrap_seed": 2026071211,
+    "shared_observer_permutations": 5000,
+    "shared_observer_permutation_seed": 2026071212
+  },
+  "erp_crossfit": {
+    "primary_split": "condition_stratified_random_half_split",
+    "primary_split_seed": 2026071221,
+    "repeated_split_count": 200,
+    "repeated_split_seed_base": 2026071230,
+    "observer_bootstraps": 2000,
+    "observer_bootstrap_seed": 2026071222,
+    "shared_observer_permutations": 5000,
+    "shared_observer_permutation_seed": 2026071223
+  },
+  "geometry_nulls": {
+    "simulations": 2000,
+    "spr_seed": 2026071241,
+    "erp_seed": 2026071242,
+    "finite_permutation_correction": "(b + 1) / (B + 1)"
+  },
+  "alignment_coherence": {
+    "observer_bootstraps": 2000,
+    "erp_seed": 2026071251,
+    "spr_seed": 2026071252,
+    "raw_curve_is_primary": true,
+    "force_monotonic_fit": false
+  },
+  "interpretation_rules": {
+    "pass_does_not_mean_theory_confirmed": true,
+    "retain_negative_and_null_results": true,
+    "select_replacement_canonical_by_effect": false,
+    "automatic_manuscript_update": false
+  }
+}

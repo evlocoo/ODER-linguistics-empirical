@@ -1,0 +1,8 @@
+dataset,test,passed,status,detail
+ERP,shared_mapping_across_specs,True,PASS,One permutation matrix is reused across all specification rows.
+ERP,identity_reproduces_real,True,PASS,Identity mapping reproduces real summaries.
+ERP,same_seed_reproducible,True,PASS,Same seed reproduces the mapping.
+ERP,changed_seed_changes_sequence,True,PASS,Changed seed changes the mapping.
+ERP,specification_row_order_invariant,True,PASS,Summary is row-order invariant.
+ERP,no_empirical_p_equals_zero,True,PASS,Finite correction prevents p=0.
+ERP,mapping_count_matches_iterations,True,PASS,One mapping is recorded per iteration.

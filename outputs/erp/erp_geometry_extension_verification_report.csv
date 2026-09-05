@@ -1,0 +1,5 @@
+claim,artifact,result,status
+ERP trial-level cross-fit available,erp_crossfit_split_registry.csv,40 subjects; primary plus 200 repeated splits,PASS
+ERP cross-fitted observer coupling,erp_crossfit_summary.csv,symmetric r=0.393; p=0.0004,CHECK
+ERP pairing-preserving residual null,erp_residual_null_results.csv; erp_residual_assignment_registry.csv; erp_synthesized_profile_diagnostics.csv,paired amplitude-latency base; deranged residuals; p=0.0045,CHECK
+ERP alignment coherence,erp_alignment_coherence.csv; erp_alignment_coherence_bootstrap.csv,aligned=0.760; normalized AUC=41.652,CHECK

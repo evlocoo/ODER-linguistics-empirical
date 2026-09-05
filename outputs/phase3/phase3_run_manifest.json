@@ -1,0 +1,24 @@
+{
+  "protocol": "ODER_ERP_RESOLUTION_COMPRESSION_V1",
+  "pass_definition": "computational integrity only; not theory confirmation",
+  "raw_data_access": true,
+  "subjects": 40,
+  "resolution_ladder": [
+    "native",
+    "20",
+    "10",
+    "5",
+    "3",
+    "2"
+  ],
+  "permutations": 5000,
+  "bootstraps": 2000,
+  "repeated_splits": 200,
+  "elapsed_seconds": 151.49339413642883,
+  "status_vocabulary": [
+    "PASS",
+    "CHECK",
+    "MISSING",
+    "FAIL"
+  ]
+}

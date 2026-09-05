@@ -1,0 +1,25 @@
+module,check,status,detail
+NOTEBOOK,01_Unrectified_ERP_Sensitivity source/executed identity and clean execution,PASS,source_identity=True; errors=0; executed_code_cells=7/7
+NOTEBOOK,02_SPR_Clipping_and_Signed_Slope_Sensitivity source/executed identity and clean execution,PASS,source_identity=True; errors=0; executed_code_cells=8/8
+ERP,existing integrity registry,PASS,12/12 checks PASS
+ERP,unrectified native result unchanged,PASS,0.329569625130705
+ERP,rectified native result unchanged,PASS,0.3933467906809612
+SPR,fully valid profile denominator,PASS,valid=48218
+SPR,invalid profiles reported separately,PASS,invalid=166
+SPR,nonpositive total among valid profiles,PASS,0.0
+SPR,invalid profiles isolated to P001,PASS,invalid=166; partitions=P001
+SPR,signed_safe median_signed_r unchanged,PASS,0.4914918117492471
+SPR,signed_safe bootstrap_ci_low_signed_r unchanged,PASS,0.4073346570690929
+SPR,signed_safe bootstrap_ci_high_signed_r unchanged,PASS,0.5768124059899034
+SPR,signed_safe pairing_probability unchanged,PASS,0.0001999600079984
+SPR,signed_safe sign_preservation_probability unchanged,PASS,0.0227954409118176
+SPR,no_clipping_subset median_signed_r unchanged,PASS,0.205672277706691
+SPR,no_clipping_subset bootstrap_ci_low_signed_r unchanged,PASS,0.0443545800804834
+SPR,no_clipping_subset bootstrap_ci_high_signed_r unchanged,PASS,0.3626805501668292
+SPR,no_clipping_subset pairing_probability unchanged,PASS,0.0001999600079984
+SPR,signed_safe cross-fit export is self-describing,PASS,rows=750; columns=16
+SPR,signed_safe realized permutation keys exported,PASS,rows=480000; iterations=5000
+SPR,signed_safe realized bootstrap weights exported,PASS,rows=192000; iterations=2000
+SPR,no_clipping_subset cross-fit export is self-describing,PASS,rows=1250; columns=16
+SPR,no_clipping_subset realized permutation keys exported,PASS,rows=200000; iterations=5000
+SPR,no_clipping_subset realized bootstrap weights exported,PASS,rows=80000; iterations=2000

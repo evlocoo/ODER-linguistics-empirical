@@ -1,0 +1,18 @@
+name: oder-relational-observability
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26.4
+  - pandas=3.0.3
+  - scipy=1.17.1
+  - matplotlib=3.9.0
+  - mne=1.12.1
+  - nbformat=5.10.4
+  - nbclient=0.10.2
+  - jupyter_client=8.6.3
+  - ipykernel=6.29.5
+  - pip
+  - pip:
+      - pymatreader==1.2.3
+      - eeglabio==0.1.3

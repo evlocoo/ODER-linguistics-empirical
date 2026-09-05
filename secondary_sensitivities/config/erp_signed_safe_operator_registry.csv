@@ -1,0 +1,9 @@
+operator,type,eligible,reason
+peak_latency,timing,True,first maximum is defined on signed values
+peak_latency_smoothed,timing,True,smoothed maximum is defined on signed values
+fractional_area_latency_50,timing,False,requires nonnegative mass and positive total area
+temporal_centroid,timing,False,requires nonnegative mass and positive total area
+late_minus_early_mean,localization,True,difference of signed window means
+late_minus_early_peak,localization,True,difference of signed window maxima
+early_proportion,localization,False,requires nonnegative mass and positive total area
+localization_centroid,localization,False,requires nonnegative mass and positive total area

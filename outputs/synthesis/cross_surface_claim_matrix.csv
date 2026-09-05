@@ -1,0 +1,6 @@
+claim_id,surface,result,status
+ERP-CF1,ERP,"r=.3933467907; CI [.2067830380,.5542657925]; p=.0003999200",locked
+ERP-GEO1,ERP,observed family coupling exceeds pairing-preserving residual null,descriptive diagnostic
+SPR-FAM1,SPR,"median signed r=.1031762619; CI [-.0263911672,.2968425448]; p=.0161967606","locked, qualified"
+SPR-GEO1,SPR,location-concentration null p approximately .061,descriptive diagnostic
+CROSS-SYN1,ERP and SPR,relational recurrence under distinct operators; no numerical identity claim,synthesis

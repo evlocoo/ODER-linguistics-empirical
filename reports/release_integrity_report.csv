@@ -1,0 +1,160 @@
+check_id,category,actual,expected,status,scientific_status
+SOURCE-00A_ERP_Surface_and_Operator_Verification,source_notebook,True,True,PASS,computational
+EXECUTED-00A_ERP_Surface_and_Operator_Verification,executed_notebook,clean,clean,PASS,computational
+IDENTITY-00A_ERP_Surface_and_Operator_Verification,notebook_source_identity,True,True,PASS,computational
+SOURCE-00B_SPR_Surface_and_Operator_Verification,source_notebook,True,True,PASS,computational
+EXECUTED-00B_SPR_Surface_and_Operator_Verification,executed_notebook,clean,clean,PASS,computational
+IDENTITY-00B_SPR_Surface_and_Operator_Verification,notebook_source_identity,True,True,PASS,computational
+SOURCE-01_ERP_Observer_Separated_Recovery,source_notebook,True,True,PASS,computational
+EXECUTED-01_ERP_Observer_Separated_Recovery,executed_notebook,clean,clean,PASS,computational
+IDENTITY-01_ERP_Observer_Separated_Recovery,notebook_source_identity,True,True,PASS,computational
+SOURCE-02_SPR_Observer_Separated_Recovery,source_notebook,True,True,PASS,computational
+EXECUTED-02_SPR_Observer_Separated_Recovery,executed_notebook,clean,clean,PASS,computational
+IDENTITY-02_SPR_Observer_Separated_Recovery,notebook_source_identity,True,True,PASS,computational
+SOURCE-03_Cross_Surface_Relational_Synthesis,source_notebook,True,True,PASS,computational
+EXECUTED-03_Cross_Surface_Relational_Synthesis,executed_notebook,clean,clean,PASS,computational
+IDENTITY-03_Cross_Surface_Relational_Synthesis,notebook_source_identity,True,True,PASS,computational
+SOURCE-04_ERP_Temporal_Compression,source_notebook,True,True,PASS,computational
+EXECUTED-04_ERP_Temporal_Compression,executed_notebook,clean,clean,PASS,computational
+IDENTITY-04_ERP_Temporal_Compression,notebook_source_identity,True,True,PASS,computational
+SOURCE-SECONDARY-01_Unrectified_ERP_Sensitivity,source_notebook,True,True,PASS,secondary sensitivity
+EXECUTED-SECONDARY-01_Unrectified_ERP_Sensitivity,executed_notebook,clean,clean,PASS,secondary sensitivity
+IDENTITY-SECONDARY-01_Unrectified_ERP_Sensitivity,notebook_source_identity,True,True,PASS,secondary sensitivity
+SOURCE-SECONDARY-02_SPR_Clipping_and_Signed_Slope_Sensitivity,source_notebook,True,True,PASS,secondary sensitivity
+EXECUTED-SECONDARY-02_SPR_Clipping_and_Signed_Slope_Sensitivity,executed_notebook,clean,clean,PASS,secondary sensitivity
+IDENTITY-SECONDARY-02_SPR_Clipping_and_Signed_Slope_Sensitivity,notebook_source_identity,True,True,PASS,secondary sensitivity
+SOURCE-SUPPORTING-ODER_ERP_N400_verification_corrected_v2,source_notebook,True,True,PASS,supporting same-profile diagnostic
+EXECUTED-SUPPORTING-ODER_ERP_N400_verification_corrected_v2,executed_notebook,clean,clean,PASS,supporting same-profile diagnostic
+IDENTITY-SUPPORTING-ODER_ERP_N400_verification_corrected_v2,notebook_source_identity,True,True,PASS,supporting same-profile diagnostic
+SOURCE-SUPPORTING-ODER_SPR_Natural_Stories_verification_corrected_v2,source_notebook,True,True,PASS,supporting same-profile diagnostic
+EXECUTED-SUPPORTING-ODER_SPR_Natural_Stories_verification_corrected_v2,executed_notebook,clean,clean,PASS,supporting same-profile diagnostic
+IDENTITY-SUPPORTING-ODER_SPR_Natural_Stories_verification_corrected_v2,notebook_source_identity,True,True,PASS,supporting same-profile diagnostic
+RUNNER-10-NOTEBOOKS,integrated_execution,10/10 PASS,10/10 PASS,PASS,computational
+PAPER-FIGURE-primary/erp_crossfit_stability.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-primary/erp_pooling.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-primary/erp_desynchronization.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-primary/spr_clipped_family.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-secondary/spr_signed_allocation_and_surface_comparison.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-secondary/erp_native_vs_three_bin_focal.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-primary/erp_identifiability.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-primary/erp_rectified_resolution_ladder.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-secondary/erp_unrectified_resolution_ladder.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-appendix_phase3_operator_heatmap.png,paper_figure,True,True,PASS,computational
+PAPER-FIGURE-figure_5_spr_geometry_null.png,paper_figure,True,True,PASS,computational
+OUTPUT-ERP,required_output,True,True,PASS,computational
+OUTPUT-ERP_GEOMETRY,required_output,True,True,PASS,computational
+OUTPUT-ERP_SUPPORTING_DESYNC,required_output,True,True,PASS,computational
+OUTPUT-ERP_SUPPORTING_ROBUSTNESS,required_output,True,True,PASS,computational
+OUTPUT-SPR,required_output,True,True,PASS,computational
+OUTPUT-SPR_UNSCORED,required_output,True,True,PASS,computational
+OUTPUT-P3_SUMMARY,required_output,True,True,PASS,computational
+OUTPUT-P3_CONTRAST,required_output,True,True,PASS,computational
+OUTPUT-P3_IDENT,required_output,True,True,PASS,computational
+OUTPUT-P3_TIES,required_output,True,True,PASS,computational
+OUTPUT-SEC_ERP_COMPARISON,required_output,True,True,PASS,computational
+OUTPUT-SEC_ERP_INTEGRITY,required_output,True,True,PASS,computational
+OUTPUT-SEC_SPR_PROFILE,required_output,True,True,PASS,computational
+OUTPUT-SEC_SPR_INVALID,required_output,True,True,PASS,computational
+OUTPUT-SEC_SPR_SUMMARY,required_output,True,True,PASS,computational
+OUTPUT-SEC_SPR_SIGNED_RESULTS,required_output,True,True,PASS,computational
+OUTPUT-SEC_SPR_NOCLIP_RESULTS,required_output,True,True,PASS,computational
+OUTPUT-SEC_SPR_SIGNED_PERM,required_output,True,True,PASS,computational
+OUTPUT-SEC_SPR_SIGNED_BOOT,required_output,True,True,PASS,computational
+OUTPUT-SEC_SPR_NOCLIP_PERM,required_output,True,True,PASS,computational
+OUTPUT-SEC_SPR_NOCLIP_BOOT,required_output,True,True,PASS,computational
+REGISTRY-SPR-LATE-COST-FORMULA,operator_registry,(c1+c2)/2-c0,(c1+c2)/2-c0,PASS,release-audited
+REGISTRY-P3-FORMULA-DISTINCT-FAMILY,operator_registry,96 rows; 60 eligible,96 rows; 60 eligible,PASS,release-audited
+REGISTRY-P3-CROSS-NAMESPACE-ALIASES,operator_registry,24 alias rows; eligible=0,24 alias rows; eligible=0,PASS,release-audited
+SPR-P001,manuscript_value,P001:19,P001:19,PASS,locked
+ERP-r,manuscript_value,0.3933467906809612,0.3933467906809612,PASS,locked
+ERP-ci-low,manuscript_value,0.2067830379801072,0.20678303798010722,PASS,locked
+ERP-ci-high,manuscript_value,0.5542657924881933,0.5542657924881933,PASS,locked
+ERP-p,manuscript_value,0.0003999200159968,0.0003999200159968006,PASS,locked
+ERP-amp,manuscript_value,0.4313055502021473,0.4313055502021473,PASS,locked
+ERP-spearman,manuscript_value,0.4132785823109967,0.4132785823109967,PASS,locked
+ERP-repeated,manuscript_value,0.3049875105692561,0.3049875105692561,PASS,locked
+ERP-geometry-observed,manuscript_value,0.7600044134487259,0.7600044134487259,PASS,locked
+ERP-geometry-null-median,manuscript_value,0.6613377960830154,0.6613377960830154,PASS,locked
+ERP-geometry-ci-low,manuscript_value,0.5988544870014448,0.5988544870014448,PASS,locked
+ERP-geometry-ci-high,manuscript_value,0.7294981428714002,0.7294981428714002,PASS,locked
+ERP-geometry-p,manuscript_value,0.0044977511244377,0.004497751124437781,PASS,locked
+ERP-geometry-excess,manuscript_value,0.2010378828994052,0.20103788289940527,PASS,locked
+ERP-supporting-desync-aligned,manuscript_value,0.6195471072867709,0.6195471072867709,PASS,locked
+ERP-supporting-desync-250,manuscript_value,0.0053209992688519,0.005320999268851956,PASS,locked
+ERP-supporting-desync-sign,manuscript_value,31.85185185185185,31.851851851851855,PASS,locked
+ERP-supporting-distinct-specs,manuscript_value,1400,1400,PASS,locked
+ERP-supporting-distinct-median,manuscript_value,0.6008246934066872,0.6008246934066872,PASS,locked
+SPR-partitions,manuscript_value,126,126,PASS,locked
+SPR-scored,manuscript_value,125,125,PASS,locked
+SPR-stratum,manuscript_value,96,96,PASS,locked
+SPR-estimates,manuscript_value,1250,1250,PASS,locked
+SPR-r,manuscript_value,0.1031762619370084,0.10317626193700846,PASS,locked
+SPR-ci-low,manuscript_value,-0.0263911672153455,-0.02639116721534552,PASS,locked
+SPR-ci-high,manuscript_value,0.2968425447741455,0.29684254477414557,PASS,locked
+SPR-p,manuscript_value,0.0161967606478704,0.016196760647870425,PASS,locked
+SPR-sign,manuscript_value,88.88000000000001,88.88000000000001,PASS,locked
+SPR-sign-p,manuscript_value,0.0611877624475105,0.0611877624475105,PASS,locked
+P3-native,manuscript_value,0.3933467906809612,0.3933467906809612,PASS,frozen
+P3-K3,manuscript_value,0.3963410285171292,0.3963410285171292,PASS,frozen
+P3-dz,manuscript_value,-0.0035472675283227,-0.0035472675283227395,PASS,frozen
+P3-ci-low,manuscript_value,-0.1552593371486548,-0.15525933714865486,PASS,frozen
+P3-ci-high,manuscript_value,0.1717321716687562,0.1717321716687562,PASS,frozen
+P3-p,manuscript_value,0.5100979804039192,0.5100979804039192,PASS,frozen
+P3-trend,manuscript_value,-0.0104874312235701,-0.010487431223570135,PASS,frozen
+P3-trend-p,manuscript_value,0.6430713857228554,0.6430713857228554,PASS,frozen
+P3-native-distinct,manuscript_value,34.5,34.5,PASS,frozen
+P3-K3-distinct,manuscript_value,3.0,3.0,PASS,frozen
+P3-K3-location-native,manuscript_value,0.9886704826732974,0.9886704826732974,PASS,frozen
+SEC-ERP-unrectified-native,secondary_value,0.329569625130705,0.329569625130705,PASS,secondary sensitivity
+SEC-ERP-rectified-native,secondary_value,0.3933467906809612,0.3933467906809612,PASS,secondary sensitivity
+SEC-ERP-integrity,secondary_integrity,12/12,all PASS,PASS,secondary sensitivity
+SEC-SPR-valid-profiles,secondary_value,48218.0,48218,PASS,secondary sensitivity
+SEC-SPR-invalid-profiles,secondary_value,166.0,166,PASS,secondary sensitivity
+SEC-SPR-zero-clipped,secondary_value,0.856111825459372,0.856111825459372,PASS,secondary sensitivity
+SEC-SPR-one-clipped,secondary_value,0.1285826869633747,0.1285826869633747,PASS,secondary sensitivity
+SEC-SPR-two-clipped,secondary_value,0.0153054875772533,0.015305487577253307,PASS,secondary sensitivity
+SEC-SPR-three-clipped,secondary_value,0.0,0.0,PASS,secondary sensitivity
+SEC-SPR-all-negative,secondary_value,0.0,0.0,PASS,secondary sensitivity
+SEC-SPR-nonpositive-total,secondary_value,0.0,0.0,PASS,secondary sensitivity
+SEC-SPR-invalid-P001,secondary_value,166:P001,166:P001,PASS,secondary sensitivity
+SEC-SPR-signed-r,secondary_value,0.4914918117492471,0.4914918117492471,PASS,secondary sensitivity
+SEC-SPR-signed-ci-low,secondary_value,0.4073346570690929,0.40733465706909294,PASS,secondary sensitivity
+SEC-SPR-signed-ci-high,secondary_value,0.5768124059899034,0.5768124059899034,PASS,secondary sensitivity
+SEC-SPR-signed-p,secondary_value,0.0001999600079984,0.0001999600079984003,PASS,secondary sensitivity
+SEC-SPR-signed-sign,secondary_value,100.0,100.0,PASS,secondary sensitivity
+SEC-SPR-signed-sign-p,secondary_value,0.0227954409118176,0.022795440911817635,PASS,secondary sensitivity
+SEC-SPR-noclip-r,secondary_value,0.205672277706691,0.205672277706691,PASS,secondary sensitivity
+SEC-SPR-noclip-ci-low,secondary_value,0.0443545800804834,0.04435458008048344,PASS,secondary sensitivity
+SEC-SPR-noclip-ci-high,secondary_value,0.3626805501668292,0.3626805501668292,PASS,secondary sensitivity
+SEC-SPR-noclip-p,secondary_value,0.0001999600079984,0.0001999600079984003,PASS,secondary sensitivity
+SEC-SPR-noclip-stratum-min,secondary_value,31.0,31,PASS,secondary sensitivity
+SEC-SPR-noclip-stratum-max,secondary_value,33.0,33,PASS,secondary sensitivity
+SEC-SPR-signed-detail,secondary_export,rows=750;columns=16,rows=750;required columns,PASS,secondary sensitivity
+SEC-SPR-signed-permutations,secondary_export,5000,5000,PASS,secondary sensitivity
+SEC-SPR-signed-bootstraps,secondary_export,2000,2000,PASS,secondary sensitivity
+SEC-SPR-noclip-detail,secondary_export,rows=1250;columns=16,rows=1250;required columns,PASS,secondary sensitivity
+SEC-SPR-noclip-permutations,secondary_export,5000,5000,PASS,secondary sensitivity
+SEC-SPR-noclip-bootstraps,secondary_export,2000,2000,PASS,secondary sensitivity
+CLAIM-ERP-PROV1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,provenance
+CLAIM-ERP-CF1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,locked
+CLAIM-ERP-RS1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,robustness
+CLAIM-ERP-AMP1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,locked control
+CLAIM-ERP-GEO1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,descriptive diagnostic
+CLAIM-ERP-POOL1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,supporting deterministic diagnostic
+CLAIM-ERP-DESYNC1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,supporting destructive diagnostic
+CLAIM-ERP-GRAD1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,supporting destructive diagnostic
+CLAIM-SPR-FAM1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,locked qualified family
+CLAIM-SPR-COV1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,locked coverage audit
+CLAIM-SPR-HET1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,descriptive
+CLAIM-SPR-GEO1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,descriptive diagnostic
+CLAIM-SPR-POOL1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,supporting deterministic diagnostic
+CLAIM-SPR-DESYNC1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,supporting destructive diagnostic
+CLAIM-P3-CON1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,frozen
+CLAIM-P3-LAD1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,frozen primary plus descriptive ladder
+CLAIM-P3-TIE1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,post-diagnostic; nonblocking
+CLAIM-SEC-ERP-UNRECT1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,secondary sensitivity
+CLAIM-SEC-ERP-RECT1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,secondary sensitivity
+CLAIM-SEC-SPR-CLIP1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,secondary sensitivity
+CLAIM-SEC-SPR-SIGNED1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,secondary sensitivity
+CLAIM-SEC-SPR-NOCLIP1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,selected-profile diagnostic
+P3-TIE1,post_diagnostic_artifact,two sensitivity rows; generator present,recovered combined sensitivity export and generator; values within 1e-12,PASS,post-diagnostic; nonblocking

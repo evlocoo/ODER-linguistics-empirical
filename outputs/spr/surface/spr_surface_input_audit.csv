@@ -1,0 +1,2 @@
+data_root,detected_format,source_sha256,reading_time,story_token,surprisal
+naturalstories-master.zip,zip_archive,9479ae0adaa7d7698ce93ed46b12a9d921086586e0ac9724e436c0af0265a801,naturalstories-master.zip!naturalstories-master/naturalstories_RTS/processed_RTs.tsv,naturalstories-master.zip!naturalstories-master/naturalstories_RTS/all_stories.tok,naturalstories-master.zip!naturalstories-master/probs/all_stories_gpt3.csv

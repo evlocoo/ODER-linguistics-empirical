@@ -1,0 +1,8 @@
+claim,artifact,result,status
+Natural Stories ingestion and surprisal alignment,live: SPR_INGESTION_REPORT,10256 display tokens; 10255 exact; 1 approximate; 0 failures,PASS
+Canonical SPR coupling,live: PASSED; spr_reader_metrics.csv; 01_canonical_scatter.png,r = 0.539,PASS
+Operator-family robustness,live: SPEC_RESULTS; spr_specification_grid_results.csv; spr_robustness_summary.csv,10 independent pairs; median signed r = 0.094; sign preservation = 100.0%,CHECK
+Reader-pair family null,live: FAMILY_SUMMARY; spr_family_permutation_summary_corrected.csv; 02_permutation.png,"real 90.0% vs null 49.5%; corrected p(sign)=0.1446, p(Pearson)=0.0332, p(Spearman)=0.0598",CHECK
+Speed and processing-cost dissociation,live: CANONICAL_SPEED; spr_canonical_speed_dissociation.csv; spr_speed_dissociation.csv,canonical partial|speed+cost r = 0.658,PASS
+Pooling diagnostic,live: POOL; spr_pooling_diagnostic.csv; 03_pooling.png,gross cost preserved = True; reader relation after pooling = undefined (single pooled profile -> one scalar pair),PASS
+Operator desynchronization,live: CANONICAL_DESYNC; spr_canonical_desync_sweep.csv; 04_desync_curve.png,canonical desync r at shift 1 = -0.363,PASS

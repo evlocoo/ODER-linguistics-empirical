@@ -1,0 +1,11 @@
+spec_id,lag_window,rt_transform,timing_metric,localization_metric,predicted_sign_numeric,dependency_class,headline_eligible
+log:spillover_ratio:CostConcentration,cur_sp1_sp2,log,spillover_ratio,CostConcentration,-1,shared_profile_proximity,True
+log:lag_weighted_allocation:CostConcentration,cur_sp1_sp2,log,lag_weighted_allocation,CostConcentration,-1,shared_profile_proximity,True
+log:peak_lag:CostConcentration,cur_sp1_sp2,log,peak_lag,CostConcentration,-1,shared_profile_proximity,True
+log:peak_lag:CurrentTokenConcentration,cur_sp1_sp2,log,peak_lag,CurrentTokenConcentration,-1,shared_profile_proximity,True
+log:peak_lag:late_minus_early_cost,cur_sp1_sp2,log,peak_lag,late_minus_early_cost,1,shared_profile_proximity,True
+raw:spillover_ratio:CostConcentration,cur_sp1_sp2,raw,spillover_ratio,CostConcentration,-1,shared_profile_proximity,True
+raw:lag_weighted_allocation:CostConcentration,cur_sp1_sp2,raw,lag_weighted_allocation,CostConcentration,-1,shared_profile_proximity,True
+raw:peak_lag:CostConcentration,cur_sp1_sp2,raw,peak_lag,CostConcentration,-1,shared_profile_proximity,True
+raw:peak_lag:CurrentTokenConcentration,cur_sp1_sp2,raw,peak_lag,CurrentTokenConcentration,-1,shared_profile_proximity,True
+raw:peak_lag:late_minus_early_cost,cur_sp1_sp2,raw,peak_lag,late_minus_early_cost,1,shared_profile_proximity,True

@@ -1,0 +1,57 @@
+{
+  "protocol": "ODER_RETRIEVAL_GEOMETRY_EXTENSION_V2",
+  "seed": 2026071271,
+  "simulations": 2000,
+  "operator_family": "canonical 300-500 ms metric-pair family",
+  "eligible_pairs": [
+    [
+      "peak_latency",
+      "late_minus_early_mean"
+    ],
+    [
+      "peak_latency",
+      "early_proportion"
+    ],
+    [
+      "peak_latency_smoothed",
+      "late_minus_early_mean"
+    ],
+    [
+      "peak_latency_smoothed",
+      "late_minus_early_peak"
+    ],
+    [
+      "peak_latency_smoothed",
+      "early_proportion"
+    ],
+    [
+      "fractional_area_latency_50",
+      "late_minus_early_mean"
+    ],
+    [
+      "fractional_area_latency_50",
+      "late_minus_early_peak"
+    ],
+    [
+      "temporal_centroid",
+      "late_minus_early_mean"
+    ],
+    [
+      "temporal_centroid",
+      "late_minus_early_peak"
+    ],
+    [
+      "temporal_centroid",
+      "early_proportion"
+    ]
+  ],
+  "amplitude_latency_pairing": "preserved by target subject",
+  "residual_assignment": "derangement; no target receives its own residual; reject whole mapping if any synthesized profile is inadmissible",
+  "synthesis": "paired amplitude-latency base plus reassigned residual",
+  "admissibility": "negative polarity-corrected values clipped to zero; finite nonnegative positive-window-mass profile required",
+  "diagnostic_artifacts": [
+    "erp_subject_component_registry.csv",
+    "erp_residual_assignment_registry.csv",
+    "erp_synthesized_profile_diagnostics.csv"
+  ]
+}

@@ -1,0 +1,11 @@
+analysis,spec_id,rt_transform,timing_metric,localization_metric,predicted_sign
+no_clipping_subset,log:spillover_ratio:CostConcentration,log,spillover_ratio,CostConcentration,-1
+no_clipping_subset,log:lag_weighted_allocation:CostConcentration,log,lag_weighted_allocation,CostConcentration,-1
+no_clipping_subset,log:peak_lag:CostConcentration,log,peak_lag,CostConcentration,-1
+no_clipping_subset,log:peak_lag:CurrentTokenConcentration,log,peak_lag,CurrentTokenConcentration,-1
+no_clipping_subset,log:peak_lag:late_minus_early_cost,log,peak_lag,late_minus_early_cost,1
+no_clipping_subset,raw:spillover_ratio:CostConcentration,raw,spillover_ratio,CostConcentration,-1
+no_clipping_subset,raw:lag_weighted_allocation:CostConcentration,raw,lag_weighted_allocation,CostConcentration,-1
+no_clipping_subset,raw:peak_lag:CostConcentration,raw,peak_lag,CostConcentration,-1
+no_clipping_subset,raw:peak_lag:CurrentTokenConcentration,raw,peak_lag,CurrentTokenConcentration,-1
+no_clipping_subset,raw:peak_lag:late_minus_early_cost,raw,peak_lag,late_minus_early_cost,1

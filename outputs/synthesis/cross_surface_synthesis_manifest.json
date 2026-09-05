@@ -1,0 +1,13 @@
+{
+  "analysis": "cross-surface relational synthesis",
+  "raw_data_access": false,
+  "inputs": {
+    "erp_crossfit": "outputs/erp/erp_crossfit_summary.csv",
+    "erp_geometry": "outputs/erp/geometry_adjusted_excess_summary.csv",
+    "spr_crossfit": "outputs/spr/spr_crossfit_family_summary.csv",
+    "spr_geometry": "outputs/spr/geometry_adjusted_excess_summary.csv",
+    "spr_coverage": "outputs/spr/spr_crossfit_reader_story_token_coverage.csv",
+    "spr_unscored": "outputs/spr/spr_crossfit_unscored_partitions.csv"
+  },
+  "interpretation": "distinct measurement surfaces; no composite score or numerical identity claim"
+}

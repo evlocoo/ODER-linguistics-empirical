@@ -1,0 +1,115 @@
+{
+  "protocol": "ODER_RETRIEVAL_GEOMETRY_EXTENSION_V2",
+  "seed": 2026071263,
+  "simulations": 2000,
+  "transforms": [
+    "log",
+    "raw"
+  ],
+  "eligible_specs": [
+    {
+      "spec_id": "log:spillover_ratio:CostConcentration",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "log",
+      "timing_metric": "spillover_ratio",
+      "localization_metric": "CostConcentration",
+      "predicted_sign_numeric": -1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    },
+    {
+      "spec_id": "log:lag_weighted_allocation:CostConcentration",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "log",
+      "timing_metric": "lag_weighted_allocation",
+      "localization_metric": "CostConcentration",
+      "predicted_sign_numeric": -1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    },
+    {
+      "spec_id": "log:peak_lag:CostConcentration",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "log",
+      "timing_metric": "peak_lag",
+      "localization_metric": "CostConcentration",
+      "predicted_sign_numeric": -1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    },
+    {
+      "spec_id": "log:peak_lag:CurrentTokenConcentration",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "log",
+      "timing_metric": "peak_lag",
+      "localization_metric": "CurrentTokenConcentration",
+      "predicted_sign_numeric": -1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    },
+    {
+      "spec_id": "log:peak_lag:late_minus_early_cost",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "log",
+      "timing_metric": "peak_lag",
+      "localization_metric": "late_minus_early_cost",
+      "predicted_sign_numeric": 1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    },
+    {
+      "spec_id": "raw:spillover_ratio:CostConcentration",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "raw",
+      "timing_metric": "spillover_ratio",
+      "localization_metric": "CostConcentration",
+      "predicted_sign_numeric": -1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    },
+    {
+      "spec_id": "raw:lag_weighted_allocation:CostConcentration",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "raw",
+      "timing_metric": "lag_weighted_allocation",
+      "localization_metric": "CostConcentration",
+      "predicted_sign_numeric": -1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    },
+    {
+      "spec_id": "raw:peak_lag:CostConcentration",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "raw",
+      "timing_metric": "peak_lag",
+      "localization_metric": "CostConcentration",
+      "predicted_sign_numeric": -1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    },
+    {
+      "spec_id": "raw:peak_lag:CurrentTokenConcentration",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "raw",
+      "timing_metric": "peak_lag",
+      "localization_metric": "CurrentTokenConcentration",
+      "predicted_sign_numeric": -1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    },
+    {
+      "spec_id": "raw:peak_lag:late_minus_early_cost",
+      "lag_window": "cur_sp1_sp2",
+      "rt_transform": "raw",
+      "timing_metric": "peak_lag",
+      "localization_metric": "late_minus_early_cost",
+      "predicted_sign_numeric": 1,
+      "dependency_class": "shared_profile_proximity",
+      "headline_eligible": true
+    }
+  ],
+  "decomposition": "uniform-simplex center + concentration radius * allocation direction",
+  "target_scale_preserved": true,
+  "primary_null": "independently_reassigned_location_concentration",
+  "admissibility": "radius capped at 0.999999 simplex boundary; finite nonnegative unit-sum shape required"
+}

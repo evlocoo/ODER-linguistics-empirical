@@ -1,0 +1,2 @@
+lag_window,rt_transform,surprisal_col,timing_metric,localization_metric,predicted_sign_numeric,n,timing_vs_speed,loc_vs_speed,timing_loc_raw,timing_loc_signed_raw,timing_loc_partial_speed,timing_loc_signed_partial_speed,timing_loc_partial_speed_cost,timing_loc_signed_partial_speed_cost,note
+cur_sp1,log,surprisal,spillover_ratio,late_minus_early_cost,1,172,-0.33675955603609653,-0.029586548748629635,0.5389102479569464,0.5389102479569464,0.5620046702381154,0.5620046702381154,0.6579120769525285,0.6579120769525285,ok

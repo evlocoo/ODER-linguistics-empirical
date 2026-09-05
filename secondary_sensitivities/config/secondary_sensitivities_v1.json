@@ -1,0 +1,45 @@
+{
+  "protocol_id": "ODER_RECTIFICATION_CLIPPING_SENSITIVITY_V1",
+  "scientific_status": "frozen_before_secondary_sensitivity_execution",
+  "preserve_primary_analyses": true,
+  "manuscript_update": false,
+  "erp": {
+    "subjects": 40,
+    "channels": ["FCz", "Cz", "CPz", "Pz"],
+    "epoch_seconds": [-0.2, 0.8],
+    "baseline_seconds": [-0.2, 0.0],
+    "analysis_window_seconds": [0.3, 0.5],
+    "early_window_seconds": [0.3, 0.38],
+    "late_window_seconds": [0.38, 0.5],
+    "sensitivity_surface": "negative_unexpected_minus_expected_without_zero_rectification",
+    "primary_split_seed": 2026071221,
+    "repeated_split_count": 200,
+    "repeated_split_seed_base": 2026071230,
+    "bootstrap_count": 2000,
+    "bootstrap_seed": 2026071222,
+    "permutation_count": 5000,
+    "permutation_seed": 2026071223,
+    "resolutions": ["native", 20, 10, 5, 3, 2],
+    "primary_contrast": "fisher_z_native_minus_fisher_z_three_bin",
+    "rectification_difference_interval": "paired_two_sided_percentile_95"
+  },
+  "spr": {
+    "registered_partitions": 126,
+    "starting_reader_universe": 96,
+    "minimum_common_readers": 30,
+    "lags": [0, 1, 2],
+    "transforms": ["log", "raw"],
+    "permutation_count": 5000,
+    "permutation_seed": 2026071261,
+    "bootstrap_count": 2000,
+    "bootstrap_seed": 2026071262,
+    "shared_random_key_rule": true,
+    "finite_probability": "(b + 1) / (B + 1)",
+    "signed_pairs_eligible": [
+      ["signed_peak_lag", "signed_late_minus_early_allocation", 1],
+      ["signed_peak_lag", "signed_endpoint_contrast", 1],
+      ["signed_lag_trend", "signed_late_minus_early_allocation", 1]
+    ],
+    "signed_pair_excluded": ["signed_lag_trend", "signed_endpoint_contrast", "exact_linear_dependence"]
+  }
+}

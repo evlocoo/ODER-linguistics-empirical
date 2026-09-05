@@ -1,0 +1,8 @@
+dataset,test,passed,status,detail
+SPR,shared_mapping_across_specs,True,PASS,One permutation matrix is reused across all specification rows.
+SPR,identity_reproduces_real,True,PASS,Identity mapping reproduces real summaries.
+SPR,same_seed_reproducible,True,PASS,Same seed reproduces the mapping.
+SPR,changed_seed_changes_sequence,True,PASS,Changed seed changes the mapping.
+SPR,specification_row_order_invariant,True,PASS,Summary is row-order invariant.
+SPR,no_empirical_p_equals_zero,True,PASS,Finite correction prevents p=0.
+SPR,mapping_count_matches_iterations,True,PASS,One mapping is recorded per iteration.

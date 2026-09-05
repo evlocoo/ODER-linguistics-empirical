@@ -1,0 +1,77 @@
+{
+  "protocol_id": "ODER_RETRIEVAL_GEOMETRY_EXTENSION_V2",
+  "scientific_status": "frozen_before_corrected_phase2_execution",
+  "supersedes_for_phase2_interpretation": "ODER_RETRIEVAL_GEOMETRY_EXTENSION_V1",
+  "preserve_prior_artifacts": true,
+  "spr_family_crossfit": {
+    "lag_window": "cur_sp1_sp2",
+    "transforms": ["log", "raw"],
+    "eligible_pairs": [
+      ["spillover_ratio", "CostConcentration", -1],
+      ["lag_weighted_allocation", "CostConcentration", -1],
+      ["peak_lag", "CostConcentration", -1],
+      ["peak_lag", "CurrentTokenConcentration", -1],
+      ["peak_lag", "late_minus_early_cost", 1]
+    ],
+    "partition_rule": "all_unique_unordered_5_of_10_complements",
+    "expected_partition_count": 126,
+    "direction_rule": "A_to_B_and_B_to_A_then_Fisher_z_symmetric",
+    "family_input": "all_scored_partition_by_transform_by_eligible_pair_symmetric_statistics",
+    "observer_strategy": "deterministic_coverage_strata_common_to_all_directions_transforms_and_pairs",
+    "minimum_readers": 30,
+    "permutations": 5000,
+    "permutation_seed": 2026071261,
+    "permutation_rule": "one_shared_global_reader_random_key_map_restricted_to_each_frozen_stratum_for_every_partition_direction_transform_and_pair",
+    "observer_bootstraps": 2000,
+    "bootstrap_seed": 2026071262,
+    "finite_probability": "(b + 1) / (B + 1)"
+  },
+  "spr_geometry_null": {
+    "profile": "three_position_cur_sp1_sp2",
+    "transforms": ["log", "raw"],
+    "simulations": 2000,
+    "seed": 2026071263,
+    "decomposition": "normalized_profile_equals_uniform_center_plus_concentration_radius_times_allocation_direction",
+    "primary_null": "independently_reassigned_location_direction_and_concentration_radius_with_target_scale_preserved",
+    "secondary_nulls": [
+      "location_direction_reassigned_concentration_preserved",
+      "location_preserved_concentration_radius_reassigned"
+    ],
+    "admissibility": "cap_radius_at_simplex_boundary_times_0.999999_then_require_finite_nonnegative_unit_sum_shape",
+    "shared_assignment": "same_location_and_concentration_permutations_across_raw_and_log_transforms"
+  },
+  "erp_residual_null": {
+    "operator_family": "canonical_300_500_ms_metric_pair_family",
+    "simulations": 2000,
+    "seed": 2026071271,
+    "template_pairing": "preserve_each_subject_observed_amplitude_and_latency_pair",
+    "residual_assignment": "deranged_subject_permutation_only_with_rejection_of_structurally_inadmissible_syntheses",
+    "synthesis": "paired_amplitude_latency_template_plus_permuted_residual",
+    "admissibility": "clip_negative_polarity_corrected_values_to_zero_then_reject_the_entire_derangement_if_any_profile_is_nonfinite_negative_or_has_zero_analysis_window_mass",
+    "diagnostics": [
+      "assignment_registry",
+      "component_energy",
+      "preclip_negative_fraction",
+      "clipped_l1_and_l2_energy",
+      "postclip_waveform_validity",
+      "positive_analysis_window_mass"
+    ],
+    "finite_probability": "(b + 1) / (B + 1)"
+  },
+  "alignment_coherence": {
+    "observer_bootstraps": 2000,
+    "erp_seed": 2026071272,
+    "spr_seed": 2026071264,
+    "erp_shifts_ms": [-250, -150, -80, -40, 0, 40, 80, 150, 250],
+    "spr_shifts_lags": [-2, -1, 0, 1, 2],
+    "raw_curve_is_primary": true,
+    "force_monotonic_fit": false
+  },
+  "interpretation_rules": {
+    "pass_means_computational_integrity_only": true,
+    "retain_unfavorable_and_null_results": true,
+    "no_outcome_based_operator_or_null_selection": true,
+    "no_automatic_manuscript_update": true,
+    "researcher_workbook_remains_frozen": true
+  }
+}

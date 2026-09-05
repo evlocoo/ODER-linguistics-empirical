@@ -1,0 +1,2 @@
+primary_symmetric_pearson_r,primary_symmetric_spearman_rho,primary_partial_amplitude_r,bootstrap_ci_low_r,bootstrap_ci_high_r,corrected_empirical_p,repeated_split_median_r,repeated_split_iqr_r,n_subjects,status
+0.3933467906809612,0.4132785823109967,0.4313055502021473,0.20678303798010722,0.5542657924881933,0.0003999200159968006,0.3049875105692561,0.1048870209789372,40,CHECK

@@ -1,0 +1,2 @@
+analysis,partition_id,common_reader_n,reason
+no_clipping_subset,P001,10,below_30_common_readers

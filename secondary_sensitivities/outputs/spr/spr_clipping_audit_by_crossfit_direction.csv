@@ -1,0 +1,5 @@
+direction,role,source_side,n_slopes,clipping_rate
+A_to_B,timing,A,72402,0.04233308472141654
+A_to_B,localization,B,72252,0.06381830260754028
+B_to_A,timing,B,72252,0.06381830260754028
+B_to_A,localization,A,72402,0.04233308472141654

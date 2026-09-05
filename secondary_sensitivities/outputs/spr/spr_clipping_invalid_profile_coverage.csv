@@ -1,0 +1,5 @@
+partition_id,side,rt_transform,n_valid,n_invalid_profiles,reason
+P001,A,log,0,29,fewer_than_three_valid_lag_slopes
+P001,A,raw,0,29,fewer_than_three_valid_lag_slopes
+P001,B,log,0,54,fewer_than_three_valid_lag_slopes
+P001,B,raw,0,54,fewer_than_three_valid_lag_slopes

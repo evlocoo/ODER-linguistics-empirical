@@ -1,0 +1,2 @@
+partition_id,common_reader_n,reason
+P001,19,"common readers across every direction, transform, and pair < 30"

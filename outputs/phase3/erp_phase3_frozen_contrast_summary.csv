@@ -1,0 +1,3 @@
+contrast,estimate,bootstrap_ci_low,bootstrap_ci_high,shared_permutation_p_one_sided,direction,status
+native_minus_K3_fisher_z,-0.0035472675283227395,-0.15525933714865486,0.1717321716687562,0.5100979804039192,native_greater_than_K3,CHECK
+finite_resolution_fisher_z_slope_on_log2K,-0.010487431223570135,-0.05202473866291747,0.03938105802431099,0.6430713857228554,positive_slope,CHECK

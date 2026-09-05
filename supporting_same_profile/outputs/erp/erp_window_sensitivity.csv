@@ -1,0 +1,3 @@
+strict_windows,detrend,n_specs_raw,median_pearson,iqr_pearson,median_n,desync_baseline_n_specs,desync_baseline_median,desync_top_shift_ms,desync_top_n_specs,desync_top_median,desync_top_median_n,provenance
+"300_480,300_500",False,234,0.6378146603396,0.1982869193573552,39.0,234,0.6378146603396,250,234,-0.028414430208948696,39.0,frozen ERP_ACCESS_TIMING_V1 manuscript window-sensitivity artifact
+"300_480,300_500",True,105,0.010000494129581004,0.5029889019189543,40.0,105,0.010000494129581004,250,114,-0.06286813977377526,39.0,frozen ERP_ACCESS_TIMING_V1 manuscript window-sensitivity artifact

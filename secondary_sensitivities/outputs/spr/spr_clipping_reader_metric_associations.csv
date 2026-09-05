@@ -1,0 +1,3 @@
+reader_metric,n_readers,pearson_r,source_artifact
+timing_value,96,0.03710136932460526,inputs/spr_reader_metrics.csv
+localization_value,96,-0.434149350559385,inputs/spr_reader_metrics.csv

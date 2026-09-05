@@ -1,0 +1,34 @@
+surface,field,value,evidence,status
+ERP,dataset_release,OpenNeuro ds003068 v1.0.0,dataset_description.json and DatasetDOI,recovered
+ERP,dataset_doi,10.18112/openneuro.ds003068.v1.0.0,dataset_description.json,recovered
+ERP,canonical_paper_doi,10.1016/j.neuroimage.2020.117465,Kappenman et al. 2021,recovered
+ERP,sampling_rate_hz,1024,BIDS EEG JSON and EEGLAB header,recovered
+ERP,loader_resampling,none,direct loader uses native srate to construct sample offsets,verified in code
+ERP,acquisition_reference,CMS; EEGLAB header ref=common,BIDS EEG JSON and EEGLAB header,recovered
+ERP,acquisition_filter,SoftwareFilters=n/a; no analysis-loader filtering,BIDS EEG JSON and code,recovered
+ERP,distributed_preprocessing,BIDS DatasetType=raw; continuous EEGLAB set/fdt converted from BioSemi BDF; channel-selection and external-channel repair commands remain in EEG.history; no ICA weights,dataset metadata and sub-001 EEGLAB header,recovered
+ERP,trial_eligibility,numeric event codes with prefixes 21 (expected) or 22 (unexpected); complete -200 to 800 ms epoch required; all 40 participants retained with 60 trials per condition,analysis code and split registry,verified
+ERP,baseline,mean subtraction over -200 to 0 ms from the four-channel trial waveform,direct loader,verified
+ERP,release_tag_or_commit,no Git commit or public tag exists in the local release workspace,git rev-parse,unavailable
+ERP,analysis_protocol,ODER_RETRIEVAL_GEOMETRY_EXTENSION_V2; locked split seed 2026071221,release config and notebook,recovered
+ERP,split_registry_path,outputs/erp/erp_crossfit_split_registry.csv,public release,recovered
+ERP,split_registry_sha256,6f36426ac4b960b79b779825017df605952f997a3338b991c3cbb7d0da23e56a,SHA-256,recovered
+ERP,fixed_trial_index_path,outputs/erp/erp_primary_locked_trial_indices.csv,reconstructed and hash-verified against every registry half,recovered
+ERP,fixed_trial_index_sha256,ea906febbf4ea8e1cbc9b0c1a3b7d97ee136ce2e305a913fee741141c4273c93,SHA-256,recovered
+SPR,corpus_source,https://github.com/languageMIT/naturalstories,canonical repository,recovered
+SPR,corpus_paper_doi,10.1007/s10579-020-09503-7,Futrell et al. 2021,recovered
+SPR,source_commit,not encoded in supplied master archive,archive inspection,unavailable
+SPR,surprisal_artifact,probs/all_stories_gpt3.csv,supplied Natural Stories tree,recovered
+SPR,surprisal_sha256,6ccee02c20a688d5f7e69a023025d725e8fb06d87e2c7f997b399384c200a0ad,SHA-256,recovered
+SPR,model_checkpoint,davinci:2020-05-03,"model column, all 12,373 rows",recovered
+SPR,tokenizer,token strings returned by the davinci GPT-3 API; exact tokenizer library/version not recorded,token column,partly recovered
+SPR,scoring_interface,"legacy OpenAI Completions interface is indicated by ten cmpl-* IDs; client library, API version, and request parameters are not recorded",id column,partly recovered
+SPR,scoring_time_utc,2021-02-26T16:52:25+00:00 through 2021-02-26T16:52:37+00:00,time column,recovered
+SPR,context_handling,"one completion ID per complete story; offsets reset at each story; 1,156-1,359 GPT tokens per story; no visible truncation","story, id, offset, and token counts",recovered
+SPR,story_reset,yes; ten stories were scored in ten separate completion records,id and story columns,recovered
+SPR,beginning_of_story,"first GPT token per story has nonfinite logprob; single-token first words become missing, while multi-subtoken first words sum the remaining finite subtokens",artifact and notebook aggregation code,verified
+SPR,casing_punctuation,"display tokens are matched case-sensitively with punctuation preserved; only leading spaces are stripped from GPT token strings; one edit-distance<=1 alignment occurred (story 2, zone 749, peaked)",alignment code and audit,verified
+SPR,log_base_and_units,the artifact does not encode a log base; the notebook applies no base conversion and computes surprisal=-sum(logprob). Under the OpenAI logprob convention this is reported in nats,artifact schema and code,partly recovered
+SPR,subtoken_aggregation,greedy within-story alignment; sum finite GPT-token logprobs for each display word; surprisal is the negative sum,compute_word_surprisal_table,verified
+SPR,alignment_result,"10,256 display tokens; 10,255 exact; 1 approximate; 0 failures",ingestion audit,verified
+SPR,source_path,${ODER_SPR_DATA_ROOT}/probs/all_stories_gpt3.csv,portable public path,recovered
