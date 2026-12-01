@@ -1,0 +1,26 @@
+{
+  "independent_null": {
+    "design": [
+      160,
+      80,
+      20
+    ],
+    "reps": 3000,
+    "undefined": 0,
+    "analytic_sd": 0.014242138840427023,
+    "simulated_mean": -0.00028593750000000125,
+    "simulated_sd": 0.014266099487966007,
+    "rejection": 0.051333333333333335,
+    "rejection_wilson95": [
+      0.043994659229371014,
+      0.05981956102682148
+    ]
+  },
+  "simulation_cells": 54,
+  "empirical_over_exact_sd_range": [
+    0.966197163810862,
+    1.0389849359451804
+  ],
+  "max_abs_mcse_standardized_mean_deviation": 2.207040597494044,
+  "max_abs_discrepancy_reported_generator_mean": 1.942890293094024e-16
+}

@@ -6,6 +6,19 @@ The paper asks a direct measurement question: when people differ in when a seman
 
 The package contains the notebooks, exported results, figures, protocols, and claim map needed to inspect and reproduce the analyses on the ERP CORE N400 and Natural Stories measurement surfaces.
 
+## Reading profiles and role-binding design
+
+The [reading profiles and role-binding companion](notebooks/revision_support/reading_profiles_role_binding/README.md) includes two exploratory UCL analyses, a synthetic single-probe role-binding simulation, and independent verification. Its index links the plans, supplied inputs, scripts, and reference outputs. Start with [notebook 09](notebooks/source/09_Reading_Profiles_and_Role_Binding.ipynb), or run from the repository root using Python 3.12:
+
+```sh
+python -m venv .venv
+# Activate .venv, then:
+python -m pip install -r notebooks/revision_support/reading_profiles_role_binding/requirements.txt
+python notebooks/revision_support/reading_profiles_role_binding/reproduce_all.py
+```
+
+Outputs go to `notebooks/revision_support/reading_profiles_role_binding/rerun/`; the supplied references stay unchanged. All inputs for these new analyses are included. Their environment is separate from the original ten-notebook release described below.
+
 ## Where to begin
 
 - **To understand the analytical sequence:** begin with notebooks `00A` and `00B`, then follow notebooks `01` through `04`.
