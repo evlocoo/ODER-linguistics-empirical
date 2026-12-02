@@ -44,3 +44,29 @@ The final repository-level `verify_release.py` reported **171 PASS, 0 hard failu
 ### Portability details
 
 The UCL runner now writes `sentence_splits.csv` with explicit LF line endings, preserving its exact assignment check on Windows. Its checksum entry was updated; the protocol text and assignment reference were not changed. Four overlapping ERP input tables differed only in CRLF versus LF encoding; integration retains the supplied archive bytes required by the recorded hashes. Corpus documentation and data whitespace remain verbatim.
+
+## One-command referee workflow
+
+On December 2, 2026, the revision quick start was followed from a clean checkout in a fresh Windows / Python 3.12.16 environment:
+
+```sh
+python -m pip install -r notebooks/revision_support/requirements.txt
+python reproduce_revision.py
+python reproduce_revision.py
+```
+
+The dependency versions were NumPy 2.3.5, pandas 2.2.3, SciPy 1.17.0, matplotlib 3.10.8, nbformat 5.11.1, nbclient 0.11.0, and ipykernel 7.4.0. Both invocations ran the entire nine-stage sequence without manual cleanup or changes between runs.
+
+| Check | First run | Second run |
+|---|---|---|
+| Notebooks 05–07, three reading tests, and operator checks | PASS | PASS |
+| Notebook 09 default full run; eight files / 2,412 values | PASS | PASS |
+| Separate frequency check: 222 values | PASS | PASS |
+| Reverse comparison | PASS | PASS |
+| Corrupt temporary output under ordinary Python and `python -O` | Rejected by both | Rejected by both |
+| Root release verifier | 171 PASS; 0 nonpassing | 171 PASS; 0 nonpassing |
+| Tracked-file changes caused by rerunning | 0 | 0 |
+
+The second invocation preserved all 56 first-run result files byte-for-byte under its `.revision-runs/<run>/previous/` directory. Generated folders, prior-run archives, stage logs, and summaries are ignored by Git. The runner also copies the current executed Notebook 09 and root reports before regenerating them, so their previous versions remain available even when a different environment changes their serialization.
+
+A separate deliberate stage-failure check confirmed a nonzero exit naming the failed stage, no execution of later stages, and preservation of prior results. The model links in notebooks 07 and 09 resolved from both source and executed directories; cell sources remained identical within each pair. No scientific programs, inputs, reference values, or tolerances were changed for this workflow.

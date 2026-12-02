@@ -21,6 +21,8 @@ Run `python reproduce_revision.py` again to repeat the entire sequence. Before e
 
 The command regenerates the saved Notebook 09 and root validation reports, so these tracked records may change with the execution environment. All other temporary analysis outputs and prior-run archives are ignored by Git. The individual commands below remain available for inspecting one analysis. The Python 3.11 environment and ten-notebook runner described later apply to **the original release**, not this revision quick start.
 
+The [two-run verification record](notebooks/revision_support/reading_profiles_role_binding/VERIFICATION.md#one-command-referee-workflow) reports all nine stages passing twice, 171 root-verifier checks passing each time, and no tracked-file changes in the tested environment.
+
 ## Reading profiles and role-binding design
 
 The [reading profiles and role-binding companion](notebooks/revision_support/reading_profiles_role_binding/README.md) includes two exploratory UCL analyses, a synthetic single-probe role-binding simulation, and independent verification. Its index links the plans, supplied inputs, scripts, and reference outputs. Read [notebook 09’s saved results](notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb), open [its source](notebooks/source/09_Reading_Profiles_and_Role_Binding.ipynb), or run from the repository root using Python 3.12:
