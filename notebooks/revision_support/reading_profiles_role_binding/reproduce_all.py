@@ -17,16 +17,16 @@ ROOT = Path(__file__).resolve().parent
 ATOL, RTOL = 1e-8, 1e-9
 
 
-def compare(expected, actual, location, stats):
+def compare(expected, actual, location, stats, *, atol=ATOL, rtol=RTOL):
     """Require identical structure/text and compare every finite numerical leaf."""
     if isinstance(expected, dict):
         assert isinstance(actual, dict) and expected.keys() == actual.keys(), location
         for key in expected:
-            compare(expected[key], actual[key], f'{location}.{key}', stats)
+            compare(expected[key], actual[key], f'{location}.{key}', stats, atol=atol, rtol=rtol)
     elif isinstance(expected, list):
         assert isinstance(actual, list) and len(expected) == len(actual), location
         for i, (a, b) in enumerate(zip(expected, actual)):
-            compare(a, b, f'{location}[{i}]', stats)
+            compare(a, b, f'{location}[{i}]', stats, atol=atol, rtol=rtol)
     elif isinstance(expected, bool) or expected is None:
         assert expected == actual and type(expected) is type(actual), location
     elif isinstance(expected, (int, float)):
@@ -35,7 +35,7 @@ def compare(expected, actual, location, stats):
         if isinstance(expected, int):
             assert expected == actual, (location, expected, actual)
         else:
-            assert math.isclose(expected, actual, abs_tol=ATOL, rel_tol=RTOL), (location, expected, actual)
+            assert math.isclose(expected, actual, abs_tol=atol, rel_tol=rtol), (location, expected, actual)
         stats['numbers'] += 1
         stats['max_absolute_difference'] = max(stats['max_absolute_difference'], abs(expected-actual))
     else:

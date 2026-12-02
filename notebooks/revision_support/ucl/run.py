@@ -74,7 +74,7 @@ def main():
     assert len(matched)==353584 and np.isfinite(matched.surprisal).all()
     foldtable=pd.DataFrame(sides.T,columns=[f'split_{i+1}' for i in range(len(sides))])
     foldtable.insert(0,'sent_nr',ids)
-    foldtable.to_csv(out/'sentence_splits.csv',index=False)
+    foldtable.to_csv(out/'sentence_splits.csv',index=False,lineterminator='\n')
     result=dict(sentence_count=len(ids),n_token_positions=len(unique),original_rows=len(rt),original_readers=rt.subj_nr.nunique(),predictor_sha256=checksum(data/'predictors.tsv'),specifications={})
     for pop in ['primary_native','all_languages']:
         eligible=meta.correct.ge(.8)

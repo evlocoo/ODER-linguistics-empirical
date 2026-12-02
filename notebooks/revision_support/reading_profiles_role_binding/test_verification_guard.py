@@ -34,7 +34,7 @@ def main():
         (output/'comparison.json').unlink()
         path = output/'immediate/results.json'
         data = json.loads(path.read_text())
-        data['sample']['readers'] += 1
+        data['models']['flexible']['augmented_vs_rival']['joint']['gain_percent'] += 1.0
         path.write_text(json.dumps(data), encoding='utf-8')
         for options in ([], ['-O']):
             result = subprocess.run([sys.executable, *options, *command], env=env, capture_output=True, text=True)
