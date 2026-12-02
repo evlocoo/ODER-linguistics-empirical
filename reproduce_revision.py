@@ -24,6 +24,8 @@ STAGES = [
     ('Frequency comparison', [f'{COMPANION}/verify_frequency.py']),
     ('Reverse comparison', [f'{COMPANION}/reverse_prediction.py']),
     ('Corrupt-output test', [f'{COMPANION}/test_verification_guard.py']),
+    ('Vertical-blink correction test', [f'{SUPPORT}/vertical_blink/test_blink.py']),
+    ('Vertical-blink estimates and intervals', [f'{SUPPORT}/vertical_blink/verify_statistics.py']),
     ('Root release verifier', ['verify_release.py']),
 ]
 

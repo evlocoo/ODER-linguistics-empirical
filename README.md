@@ -15,13 +15,17 @@ python -m pip install -r notebooks/revision_support/requirements.txt
 python reproduce_revision.py
 ```
 
-All revision inputs are included; the analyses run **offline after dependency installation**. The command runs notebooks 05–07, the three reading tests, operator checks and their verifier, Notebook 09’s default full run, the frequency and reverse comparisons, the corrupt-output test, and the root release verifier. Each stage is printed; a failure stops the command with a nonzero exit and the stage name.
+The revision workflow runs **offline after dependency installation**. It checks the vertical-blink analysis from the included participant scores. Rebuilding those scores from raw EEG requires the original recordings. The command runs notebooks 05–07, the three reading tests, operator checks and their verifier, Notebook 09’s default full run, the frequency and reverse comparisons, the corrupt-output test, the vertical-blink checks, and the root release verifier. Each stage is printed; a failure stops the command with a nonzero exit and the stage name.
 
 Run `python reproduce_revision.py` again to repeat the entire sequence. Before each run, existing generated folders are moved into ignored `.revision-runs/<run>/previous/`; the previous executed Notebook 09 and root validation reports are copied there too. Nothing is deleted. Current results stay at their documented locations. Stage logs and a concise verification summary are saved in `.revision-runs/<run>/`. Run one instance at a time in a checkout.
 
 The command regenerates the saved Notebook 09 and root validation reports, so these tracked records may change with the execution environment. All other temporary analysis outputs and prior-run archives are ignored by Git. The individual commands below remain available for inspecting one analysis. The Python 3.11 environment and ten-notebook runner described later apply to **the original release**, not this revision quick start.
 
-The [two-run verification record](notebooks/revision_support/reading_profiles_role_binding/VERIFICATION.md#one-command-referee-workflow) reports all nine stages passing twice, 171 root-verifier checks passing each time, and no tracked-file changes in the tested environment.
+The [two-run verification record](notebooks/revision_support/reading_profiles_role_binding/VERIFICATION.md#one-command-referee-workflow) reports the original nine stages passing twice, 171 root-verifier checks passing each time, and no tracked-file changes in the tested environment.
+
+## N400 vertical-blink sensitivity
+
+On the original 40 participants and 4,800 trials, the cross-half correlation after targeted vertical-blink correction was 0.374 at native resolution and 0.415 with three time bins. The revision command tests the correction on synthetic signals and recomputes estimates and intervals from the saved participant scores using the original 2,000 bootstrap draws. The [blink analysis and raw EEG instructions](notebooks/revision_support/vertical_blink/README.md) describe the correction, its limits, and how to regenerate the scores from approximately 2.5 GB of public recordings.
 
 ## Reading profiles and role-binding design
 
@@ -63,6 +67,8 @@ python notebooks/execute_09.py
 python notebooks/revision_support/reading_profiles_role_binding/verify_frequency.py
 python notebooks/revision_support/reading_profiles_role_binding/reverse_prediction.py
 python notebooks/revision_support/reading_profiles_role_binding/test_verification_guard.py
+python notebooks/revision_support/vertical_blink/test_blink.py
+python notebooks/revision_support/vertical_blink/verify_statistics.py
 python verify_release.py
 ```
 
