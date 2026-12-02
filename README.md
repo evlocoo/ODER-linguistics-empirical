@@ -19,6 +19,42 @@ python notebooks/revision_support/reading_profiles_role_binding/reproduce_all.py
 
 Outputs go to `notebooks/revision_support/reading_profiles_role_binding/rerun/`; the supplied references stay unchanged. All inputs for these new analyses are included. Their environment is separate from the original ten-notebook release described below.
 
+## Earlier reading-profile analyses and three tests
+
+The earlier analyses are included alongside notebook 09. The [original UCL protocol](notebooks/revision_support/ucl/protocol.md) retains its original text and distinguishes its dated specification from public preregistration. Later exploratory analyses reuse the same observed records.
+
+| Question | Reading copy or methods | Reference results |
+|---|---|---|
+| Cross-story profiles and ERP peak categories | [Notebook 05](notebooks/executed/05_Reading_and_ERP_Extensions_executed.ipynb) | Saved notebook tables |
+| Independent UCL prediction | [Notebook 06](notebooks/executed/06_UCL_Reading_Profile_Transfer_executed.ipynb) | [UCL results](notebooks/revision_support/ucl/output/results.json) |
+| Cross-corpus transfer, single multiplier, and oracle comparisons | [Notebook 07](notebooks/executed/07_Reading_Profile_and_ERP_Comparisons_executed.ipynb) | [Transfer outputs](notebooks/revision_support/profile_analyses/expected/transfer/), including [oracle.json](notebooks/revision_support/profile_analyses/expected/transfer/oracle.json) |
+| Residual profiles, speed tests, and ERP category comparison | [Notebook 07 source](notebooks/source/07_Reading_Profile_and_ERP_Comparisons.ipynb) | [Residual profiles](notebooks/revision_support/profile_analyses/expected/adjust/), [speed](notebooks/revision_support/profile_analyses/expected/speed/), [ERP](notebooks/revision_support/profile_analyses/expected/erp/) |
+| Lexical/positional profiles, separate speed measurement, dependency-load calibration | [Three-test package](notebooks/revision_support/reading_three_tests/README.md) | [Six reference outputs](notebooks/revision_support/reading_three_tests/expected/) |
+| Operator and pairing sensitivities | [Methods](notebooks/revision_support/operator_checks/README.md) | [Reference results](notebooks/revision_support/operator_checks/results.json) |
+
+From the repository root in a fresh Python 3.12 environment:
+
+```sh
+python -m pip install -r notebooks/revision_support/requirements.txt
+python notebooks/reproduce.py 05 06 07
+python notebooks/revision_support/reading_three_tests/reproduce.py
+python notebooks/revision_support/operator_checks/checks.py --release . --corpus notebooks/revision_support/reading_three_tests/data/naturalstories --output notebooks/reproduced/operator_checks.json
+python notebooks/revision_support/operator_checks/verify.py notebooks/reproduced/operator_checks.json
+python notebooks/execute_09.py
+python notebooks/revision_support/reading_profiles_role_binding/verify_frequency.py
+python notebooks/revision_support/reading_profiles_role_binding/reverse_prediction.py
+python notebooks/revision_support/reading_profiles_role_binding/test_verification_guard.py
+python verify_release.py
+```
+
+These commands use included inputs and run offline after installation. Notebooks 05–07 write fresh copies to ignored `notebooks/reproduced/`; their distributed reading copies remain in `notebooks/executed/`. The three-test package writes six checked JSON files to its ignored `results/`. Notebook 09 executes its default full-run path and saves `notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb`; its computations write to the companion's ignored `rerun/`, which must be empty for a fresh run. The frequency check reuses the included archive and separately compares 222 values. The root verifier writes its validation reports and retains all original checks.
+
+### Exploratory reverse prediction
+
+[The reverse comparison](notebooks/revision_support/reading_profiles_role_binding/reverse_prediction.py) asks whether current-word predictions improve prediction after the model already has measured displacement, curvature, and usual pace. Its denominator is that profile-plus-pace model's joint held-out loss. For each of 16 partitions it calculates `100 * (1 - augmented_loss / profile_plus_pace_loss)`, then takes the median. The same calculation within each of 499 paired reader-bootstrap draws gives the percentile interval.
+
+The flexible model gives **−3.38% [−19.67%, −0.76%]**; the linear model gives **−3.57% [−17.62%, 0.19%]**. Negative values indicate greater held-out error after adding word predictions. This exploratory reuse of the existing losses is distinct from the original forward comparison. [Its separate reference](notebooks/revision_support/reading_profiles_role_binding/reverse_prediction_expected.json) leaves the eight original reference files and their 2,412-value comparison unchanged.
+
 ## Where to begin
 
 - **To understand the analytical sequence:** begin with notebooks `00A` and `00B`, then follow notebooks `01` through `04`.

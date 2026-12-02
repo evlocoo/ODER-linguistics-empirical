@@ -1,1 +1,7 @@
 notebooks/revision_support/reading_profiles_role_binding/** -text
+notebooks/revision_support/** -text
+inputs/ucl/** -text
+outputs/phase3/erp_phase3_bootstrap_subject_draws.csv -text
+outputs/phase3/erp_phase3_permutation_subject_mappings.csv -text
+outputs/phase3/erp_phase3_resolution_subject_metrics.csv -text
+secondary_sensitivities/outputs/erp/erp_unrectified_resolution_subject_metrics.csv -text

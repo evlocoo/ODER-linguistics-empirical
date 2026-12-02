@@ -1,0 +1,49 @@
+{
+  "reading": {
+    "readers": 96,
+    "story_splits": 125,
+    "reader_bootstraps": 2000,
+    "signed": {
+      "readers": 96,
+      "r": 0.49149181174924694,
+      "ci95": [
+        0.4073346513206191,
+        0.5768124014901135
+      ]
+    },
+    "clipped": {
+      "readers": 96,
+      "r": 0.4987427855542805,
+      "ci95": [
+        0.41198019392970636,
+        0.584977304340129
+      ]
+    },
+    "clipped_minus_signed_r": 0.007250973805033534,
+    "clipped_minus_signed_ci95": [
+      -0.006438115863405136,
+      0.017671207444771846
+    ],
+    "restricted_peak_pairs": {
+      "r": 0.45479849612384615,
+      "ci95": [
+        0.3598887059048344,
+        0.5424600202235482
+      ]
+    },
+    "allocation_identity": "A = 1.5 G + 0.5 [b1 - (b0 + b2)/2], where G = (b2 - b0)/2"
+  },
+  "erp": {
+    "participants": 40,
+    "bootstrap_draws": 2000,
+    "native_r": 0.39334679068096107,
+    "first_intact_B_permutation_r": 0.11365335968318611,
+    "permutation_iteration": 0,
+    "three_waveform_bins_r": 0.39634102851712927,
+    "native_minus_three_fisher_z": -0.003547267528322906,
+    "native_minus_three_fisher_z_ci95": [
+      -0.1552593371486548,
+      0.1717321716687566
+    ]
+  }
+}

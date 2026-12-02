@@ -10,6 +10,9 @@ import shutil
 import subprocess
 import sys
 
+if not __debug__:
+    raise RuntimeError('Verification requires assertions enabled; run Python without -O, -OO, or PYTHONOPTIMIZE.')
+
 ROOT = Path(__file__).resolve().parent
 ATOL, RTOL = 1e-8, 1e-9
 

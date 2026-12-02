@@ -1,0 +1,144 @@
+{
+  "sentence_count": 361,
+  "n_token_positions": 4957,
+  "original_rows": 353584,
+  "original_readers": 117,
+  "predictor_sha256": "65fe957176dc04e7bd5443a2464c1a55a1dc6413675844ee813a797491b521ab",
+  "specifications": {
+    "primary_native_retained_log": {
+      "rank1": {
+        "gain": 0.18319530824842611,
+        "positive_partitions": 16,
+        "ci95": [
+          0.08896498199000186,
+          0.3366979925672511
+        ],
+        "invalid_draws": 0
+      },
+      "bend": {
+        "gain": 0.19934528437242488,
+        "positive_partitions": 15,
+        "ci95": [
+          0.1342105569253082,
+          0.37028322294247495
+        ],
+        "invalid_draws": 0
+      },
+      "endpoint": {
+        "gain": 0.19557807915819037,
+        "positive_partitions": 16,
+        "ci95": [
+          0.06520066201359452,
+          0.3058290508450127
+        ],
+        "invalid_draws": 0
+      },
+      "median_correlation": [
+        0.728918835856778,
+        0.6092649356610467
+      ],
+      "n_metadata": 54,
+      "n_analyzed": 54,
+      "excluded_ids": [],
+      "input_rows": 166811,
+      "retained_rows": 166594,
+      "min_lag2_pairs_per_half": 577
+    },
+    "primary_native_retained_raw": {
+      "rank1": {
+        "gain": 0.12240745664854946,
+        "positive_partitions": 16
+      },
+      "bend": {
+        "gain": 0.11924855199070211,
+        "positive_partitions": 15
+      },
+      "endpoint": {
+        "gain": 0.11937995731139373,
+        "positive_partitions": 15
+      },
+      "median_correlation": [
+        0.659685913297812,
+        0.5406718106638626
+      ],
+      "n_metadata": 54,
+      "n_analyzed": 54,
+      "excluded_ids": [],
+      "input_rows": 166811,
+      "retained_rows": 166594,
+      "min_lag2_pairs_per_half": 577
+    },
+    "primary_native_exact_log": {
+      "rank1": {
+        "gain": 0.17415424025618859,
+        "positive_partitions": 16
+      },
+      "bend": {
+        "gain": 0.1921790170580921,
+        "positive_partitions": 15
+      },
+      "endpoint": {
+        "gain": 0.19788406582068485,
+        "positive_partitions": 16
+      },
+      "median_correlation": [
+        0.7240816464685067,
+        0.6067499521046358
+      ],
+      "n_metadata": 54,
+      "n_analyzed": 54,
+      "excluded_ids": [],
+      "input_rows": 166811,
+      "retained_rows": 166594,
+      "min_lag2_pairs_per_half": 577
+    },
+    "primary_native_adjusted_log": {
+      "rank1": {
+        "gain": 0.028950825443800066,
+        "positive_partitions": 14
+      },
+      "bend": {
+        "gain": 0.09043532609739979,
+        "positive_partitions": 13
+      },
+      "endpoint": {
+        "gain": 0.017762451193224615,
+        "positive_partitions": 10
+      },
+      "median_correlation": [
+        0.39064586686847824,
+        0.306203338116109
+      ],
+      "n_metadata": 54,
+      "n_analyzed": 54,
+      "excluded_ids": [],
+      "input_rows": 166811,
+      "retained_rows": 166594,
+      "min_lag2_pairs_per_half": 577
+    },
+    "all_languages_retained_log": {
+      "rank1": {
+        "gain": 0.25849207756654446,
+        "positive_partitions": 16
+      },
+      "bend": {
+        "gain": 0.2609089365567289,
+        "positive_partitions": 16
+      },
+      "endpoint": {
+        "gain": 0.28887245540205125,
+        "positive_partitions": 16
+      },
+      "median_correlation": [
+        0.7668894144351099,
+        0.653263178908952
+      ],
+      "n_metadata": 89,
+      "n_analyzed": 89,
+      "excluded_ids": [],
+      "input_rows": 259114,
+      "retained_rows": 258825,
+      "min_lag2_pairs_per_half": 306
+    }
+  }
+}
