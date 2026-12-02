@@ -8,6 +8,15 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def clean_outputs(notebook):
+    for cell in notebook.cells:
+        cell.metadata.pop('execution', None)
+        for output in cell.get('outputs', []):
+            plain = output.get('data', {}).get('text/plain', '')
+            if output.output_type == 'execute_result' and plain.startswith('CompletedProcess(args=') and plain.endswith('returncode=0)'):
+                output.data['text/plain'] = 'Companion runner completed successfully (returncode 0).'
+
+
 def main():
     if not __debug__:
         raise RuntimeError('Run verification without Python optimization')
@@ -28,8 +37,7 @@ def main():
         os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
         os.environ['PYTHONUTF8'] = '1'
         NotebookClient(notebook, timeout=None, startup_timeout=60, kernel_name='python3', resources={'metadata': {'path': str(ROOT)}}).execute()
-    for cell in notebook.cells:
-        cell.metadata.pop('execution', None)
+    clean_outputs(notebook)
     if originals != [(c.cell_type, c.source) for c in notebook.cells]:
         raise ValueError('Notebook cell sources changed during execution')
     target.parent.mkdir(parents=True, exist_ok=True)
