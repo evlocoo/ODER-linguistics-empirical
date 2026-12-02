@@ -1,6 +1,7 @@
 __pycache__/
 *.py[cod]
 .venv/
+.revision-runs/
 notebooks/revision_support/reading_profiles_role_binding/rerun/
 notebooks/reproduced/
 notebooks/revision_support/reading_three_tests/results/

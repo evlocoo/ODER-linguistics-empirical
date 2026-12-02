@@ -6,6 +6,21 @@ The paper asks a direct measurement question: when people differ in when a seman
 
 The package contains the notebooks, exported results, figures, protocols, and claim map needed to inspect and reproduce the analyses on the ERP CORE N400 and Natural Stories measurement surfaces.
 
+## Quick start: reproduce the revision
+
+Reproducing **the revision alone requires Python 3.12**. In a fresh Python 3.12 environment, run these commands from the repository root:
+
+```sh
+python -m pip install -r notebooks/revision_support/requirements.txt
+python reproduce_revision.py
+```
+
+All revision inputs are included; the analyses run **offline after dependency installation**. The command runs notebooks 05–07, the three reading tests, operator checks and their verifier, Notebook 09’s default full run, the frequency and reverse comparisons, the corrupt-output test, and the root release verifier. Each stage is printed; a failure stops the command with a nonzero exit and the stage name.
+
+Run `python reproduce_revision.py` again to repeat the entire sequence. Before each run, existing generated folders are moved into ignored `.revision-runs/<run>/previous/`; the previous executed Notebook 09 and root validation reports are copied there too. Nothing is deleted. Current results stay at their documented locations. Stage logs and a concise verification summary are saved in `.revision-runs/<run>/`. Run one instance at a time in a checkout.
+
+The command regenerates the saved Notebook 09 and root validation reports, so these tracked records may change with the execution environment. All other temporary analysis outputs and prior-run archives are ignored by Git. The individual commands below remain available for inspecting one analysis. The Python 3.11 environment and ten-notebook runner described later apply to **the original release**, not this revision quick start.
+
 ## Reading profiles and role-binding design
 
 The [reading profiles and role-binding companion](notebooks/revision_support/reading_profiles_role_binding/README.md) includes two exploratory UCL analyses, a synthetic single-probe role-binding simulation, and independent verification. Its index links the plans, supplied inputs, scripts, and reference outputs. Read [notebook 09’s saved results](notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb), open [its source](notebooks/source/09_Reading_Profiles_and_Role_Binding.ipynb), or run from the repository root using Python 3.12:
@@ -32,7 +47,9 @@ The earlier analyses are included alongside notebook 09. The [original UCL proto
 | Lexical/positional profiles, separate speed measurement, dependency-load calibration | [Three-test package](notebooks/revision_support/reading_three_tests/README.md) | [Six reference outputs](notebooks/revision_support/reading_three_tests/expected/) |
 | Operator and pairing sensitivities | [Methods](notebooks/revision_support/operator_checks/README.md) | [Reference results](notebooks/revision_support/operator_checks/results.json) |
 
-From the repository root in a fresh Python 3.12 environment:
+### Individual revision commands
+
+From the repository root in the Python 3.12 environment above:
 
 ```sh
 python -m pip install -r notebooks/revision_support/requirements.txt
@@ -55,17 +72,17 @@ These commands use included inputs and run offline after installation. Notebooks
 
 The flexible model gives **−3.38% [−19.67%, −0.76%]**; the linear model gives **−3.57% [−17.62%, 0.19%]**. Negative values indicate greater held-out error after adding word predictions. This exploratory reuse of the existing losses is distinct from the original forward comparison. [Its separate reference](notebooks/revision_support/reading_profiles_role_binding/reverse_prediction_expected.json) leaves the eight original reference files and their 2,412-value comparison unchanged.
 
-## Where to begin
+## Original release: where to begin
 
 - **To understand the analytical sequence:** begin with notebooks `00A` and `00B`, then follow notebooks `01` through `04`.
 - **To inspect completed results without rerunning:** open the corresponding notebooks in `notebooks/executed/`, `supporting_same_profile/notebooks/executed/`, or `secondary_sensitivities/notebooks/executed/`.
-- **To reproduce the analyses:** configure the two public datasets, create the environment, and run `python run_release.py` from the repository root.
+- **To reproduce the original-release analyses:** configure the two public datasets, create the environment, and run `python run_release.py` from the repository root.
 - **To audit manuscript-facing claims:** open `manifests/claim_to_artifact_manifest.csv`, then run `python verify_release.py`.
 - **To examine additional robustness analyses:** use the supporting same-profile and secondary-sensitivity directories after reading the primary sequence.
 
-## Why the repository contains ten notebooks
+## Original release: ten notebooks
 
-The ten notebooks have three different roles. They should not be read as ten coequal analyses.
+The original release’s ten notebooks have three different roles. They should not be read as ten coequal analyses.
 
 ### Primary analytical sequence: six notebooks
 
@@ -108,8 +125,8 @@ Open an executed notebook when you want to inspect what the analysis produced. U
 
 | Path | Contents |
 |---|---|
-| `notebooks/source/` | Six notebooks in the primary analytical sequence. |
-| `notebooks/executed/` | Completed reference runs for those six notebooks. |
+| `notebooks/source/` | Original primary notebooks and revision notebooks 05–07 and 09. |
+| `notebooks/executed/` | Completed reading copies with matching source cells. |
 | `supporting_same_profile/` | Two same-profile diagnostic notebooks and their outputs. |
 | `secondary_sensitivities/` | Two secondary-sensitivity notebooks and their outputs. |
 | `outputs/` | ERP, SPR, synthesis, and temporal-compression exports. |
@@ -118,12 +135,13 @@ Open an executed notebook when you want to inspect what the analysis produced. U
 | `registries/` | Operator, eligibility, and dependency registries. |
 | `manifests/claim_to_artifact_manifest.csv` | Manuscript claim-to-notebook-to-output map. |
 | `reports/` | Execution, provenance, and release-integrity reports. |
-| `run_release.py` | Integrated ten-notebook runner and figure builder. |
+| `reproduce_revision.py` | One-command revision runner; preserves earlier results. |
+| `run_release.py` | Original-release ten-notebook runner and figure builder. |
 | `verify_release.py` | Release and claim-map verifier. |
 
-## Software environment
+## Original-release software environment
 
-The release targets Python 3.11. The complete dependency set is recorded in `environment.yml` and `requirements.txt`.
+The original release targets Python 3.11. The complete dependency set is recorded in `environment.yml` and `requirements.txt`.
 
 Create the Conda environment:
 
@@ -140,9 +158,9 @@ python -m pip install -r requirements.txt
 
 The principal dependencies are NumPy, pandas, SciPy, Matplotlib, MNE, pymatreader, eeglabio, nbformat, nbclient, Jupyter Client, and IPython Kernel.
 
-## Obtain the public data
+## Original-release data setup
 
-The source datasets are public but are not redistributed in this repository.
+Rerunning the original ten notebooks requires the upstream ERP CORE and Natural Stories datasets. The revision quick start above already includes its required observations and derived records.
 
 ### ERP CORE N400
 
@@ -164,7 +182,7 @@ The analyzed Natural Stories archive contains the corpus maintainers' May 2025 c
 
 The loader stops with a searched-path report if a required file is missing or ambiguous. Detailed provenance is recorded in `reports/PROVENANCE_RECOVERY_REPORT.md`.
 
-## Configure data paths
+## Configure original-release data paths
 
 In PowerShell:
 
@@ -182,7 +200,7 @@ export ODER_SPR_DATA_ROOT=/path/to/naturalstories-master.zip
 
 These variables identify local data locations. Operator definitions, predicted directions, splits, resampling procedures, eligibility rules, and reporting checks remain defined by the released analysis.
 
-## Reproduce the analyses
+## Reproduce the original-release analyses
 
 From the repository root, run:
 
