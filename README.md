@@ -266,4 +266,4 @@ Git and the archived release identify the released source; the verifier checks t
 
 ## Citation and license
 
-Citation metadata are provided in `CITATION.cff`. The code and documentation are released under the MIT License; see `LICENSE`.
+The code and documentation are released under the MIT License; see `LICENSE`.
