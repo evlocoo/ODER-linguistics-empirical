@@ -5,3 +5,14 @@ __pycache__/
 notebooks/revision_support/reading_profiles_role_binding/rerun/
 notebooks/reproduced/
 notebooks/revision_support/reading_three_tests/results/
+
+# Publisher-acquired UCL files and locally reconstructed input tables
+/inputs/ucl/
+/notebooks/revision_support/ucl/inputs/selfpacedreading.*.txt
+/notebooks/revision_support/ucl/inputs/README.txt
+/notebooks/revision_support/ucl/inputs/displayed_words.tsv
+/notebooks/revision_support/ucl/inputs/predictors.tsv
+/notebooks/revision_support/reading_three_tests/external/ucl/inputs/selfpacedreading.*.txt
+/notebooks/revision_support/reading_three_tests/external/ucl/inputs/README.txt
+/notebooks/revision_support/reading_three_tests/external/ucl/inputs/predictors.tsv
+/notebooks/revision_support/reading_profiles_role_binding/inputs/UCL_Frequency_Sensitivity.zip

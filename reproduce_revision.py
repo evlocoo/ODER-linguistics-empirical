@@ -95,6 +95,10 @@ def main():
     history = Path(tempfile.mkdtemp(prefix=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-'), dir=runs))
     stage = 'Preserve previous results'
     try:
+        stage = 'Verify local UCL inputs'
+        subprocess.run([sys.executable, str(ROOT / SUPPORT / 'ucl/fetch_source.py'), '--offline'],
+                       cwd=ROOT, check=True)
+        stage = 'Preserve previous results'
         previous = preserve_previous(history)
         print(f'Run records: {history.relative_to(ROOT).as_posix()}', flush=True)
         print(f'Preserved {len(previous)} existing result paths under this run’s previous/ directory.', flush=True)
