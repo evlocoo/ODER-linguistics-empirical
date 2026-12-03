@@ -64,7 +64,7 @@ def prepare(workspace, release):
         for name in inputs["ucl"]:
             shutil.copyfile(Path(cache).expanduser() / name, ucl / "inputs" / name)
     else:
-        subprocess.run([sys.executable, str(ucl / "fetch_source.py")], check=True)
+        raise ValueError("Prepare the UCL inputs using the repository quick start first.")
     for name, digest in inputs["ucl"].items():
         check_file(ucl / "inputs" / name, digest)
     check_file(ucl / "inputs/predictors.tsv", inputs["predictors_sha256"])
