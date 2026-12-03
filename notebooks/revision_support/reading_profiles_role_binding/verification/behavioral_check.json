@@ -1,0 +1,52 @@
+{
+  "immediate_max_absolute_errors": {
+    "expected_coordinates_per_surface": 3456,
+    "observed": 1.0624097088185458e-15,
+    "linear": 2.710505431213761e-15,
+    "spline": 9.183138190843598e-15,
+    "pace": 0.0,
+    "linear_incremental_gain_point_and_bootstrap1_percentage": [
+      [
+        19.392452778557935,
+        8.979953529582518,
+        27.107545908502185
+      ],
+      [
+        22.799481245454782,
+        -0.3721991882398745,
+        36.457614579337786
+      ]
+    ],
+    "linear_gain_max_difference_percentage_points": 5.300648808770347e-12,
+    "flexible_incremental_gain_point_and_bootstrap1_percentage": [
+      [
+        24.260878358838063,
+        12.845128877815476,
+        33.7911711237012
+      ],
+      [
+        27.77306378874338,
+        4.8610422532678115,
+        40.48830893076708
+      ]
+    ],
+    "flexible_gain_max_difference_percentage_points": 2.9594104944408173e-12
+  },
+  "depth": {
+    "max_full_target_error": 3.958313711527328e-15,
+    "n_reduced_checks": 144,
+    "max_reduced_profile_error": 2.9951627115998303e-15,
+    "gains_percentage": [
+      3.207642317928011,
+      7.126697176859259,
+      9.842915176502853,
+      12.018134211265629,
+      18.319530824840285
+    ],
+    "max_error_gain_percentage_points": 2.7142732506035827e-12
+  },
+  "max_error_canonical_half_correlations": {
+    "retained": 1.354472090042691e-14,
+    "exact": 7.549516567451064e-15
+  }
+}

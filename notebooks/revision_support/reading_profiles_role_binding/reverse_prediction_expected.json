@@ -1,0 +1,22 @@
+{
+  "status": "exploratory",
+  "denominator": "measured displacement, curvature, and usual pace",
+  "partitions": 16,
+  "paired_reader_bootstrap_draws": 499,
+  "models": {
+    "flexible": {
+      "signed_error_reduction_pct": -3.3813247925082113,
+      "ci95_pct": [
+        -19.66739672873292,
+        -0.7614915124039026
+      ]
+    },
+    "linear": {
+      "signed_error_reduction_pct": -3.574859350262116,
+      "ci95_pct": [
+        -17.617126940169914,
+        0.19420188756300183
+      ]
+    }
+  }
+}

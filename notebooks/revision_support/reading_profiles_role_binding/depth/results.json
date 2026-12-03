@@ -1,0 +1,291 @@
+{
+  "readers": 54,
+  "partitions": 16,
+  "calibration_schedules": 8,
+  "bootstrap_draws": 499,
+  "invalid_draws": 0,
+  "depths": {
+    "12": {
+      "full_vs_rank_one": {
+        "estimate_pct": 3.2076423179277724,
+        "ci95_pct": [
+          0.07175894950998415,
+          4.599858537881441
+        ]
+      },
+      "full_vs_training_mean": {
+        "estimate_pct": 7.753847721038598,
+        "ci95_pct": [
+          -4.378819702103845,
+          10.530457878735087
+        ]
+      },
+      "rank_one_vs_training_mean": {
+        "estimate_pct": 5.27183530233537,
+        "ci95_pct": [
+          -5.043245256442199,
+          7.792069651097748
+        ]
+      },
+      "full_model_excess_loss_relative_to_all": {
+        "estimate_pct": 53.766366421369014,
+        "ci95_pct": [
+          30.01038361470108,
+          82.12755441500201
+        ]
+      },
+      "workload_quantiles": {
+        "observed_sentences": [
+          12.0,
+          12.0,
+          12.0,
+          12.0,
+          12.0
+        ],
+        "retained_words": [
+          143.0,
+          163.0,
+          167.0,
+          172.0,
+          197.0
+        ],
+        "lag_two_pairs": [
+          119.0,
+          139.0,
+          143.0,
+          148.0,
+          173.0
+        ]
+      },
+      "positive_partitions": 16
+    },
+    "24": {
+      "full_vs_rank_one": {
+        "estimate_pct": 7.126697176860519,
+        "ci95_pct": [
+          1.9985327211237067,
+          11.46800304234648
+        ]
+      },
+      "full_vs_training_mean": {
+        "estimate_pct": 16.473567453613185,
+        "ci95_pct": [
+          1.447905249151175,
+          23.710944937134492
+        ]
+      },
+      "rank_one_vs_training_mean": {
+        "estimate_pct": 11.407034342630167,
+        "ci95_pct": [
+          -1.798844385081038,
+          18.725631795240748
+        ]
+      },
+      "full_model_excess_loss_relative_to_all": {
+        "estimate_pct": 37.28968579934156,
+        "ci95_pct": [
+          22.710418763243307,
+          57.586679366142846
+        ]
+      },
+      "workload_quantiles": {
+        "observed_sentences": [
+          24.0,
+          24.0,
+          24.0,
+          24.0,
+          24.0
+        ],
+        "retained_words": [
+          289.0,
+          327.0,
+          335.0,
+          343.0,
+          383.0
+        ],
+        "lag_two_pairs": [
+          241.0,
+          279.0,
+          287.0,
+          295.0,
+          335.0
+        ]
+      },
+      "positive_partitions": 16
+    },
+    "36": {
+      "full_vs_rank_one": {
+        "estimate_pct": 9.84291517650161,
+        "ci95_pct": [
+          3.6061075098444264,
+          17.02818433549397
+        ]
+      },
+      "full_vs_training_mean": {
+        "estimate_pct": 23.322001839700064,
+        "ci95_pct": [
+          6.117221823793287,
+          32.246660633773274
+        ]
+      },
+      "rank_one_vs_training_mean": {
+        "estimate_pct": 15.858863360170684,
+        "ci95_pct": [
+          0.007458906150194417,
+          24.694394738545377
+        ]
+      },
+      "full_model_excess_loss_relative_to_all": {
+        "estimate_pct": 26.373663902207888,
+        "ci95_pct": [
+          16.78506732760114,
+          40.38269254242568
+        ]
+      },
+      "workload_quantiles": {
+        "observed_sentences": [
+          36.0,
+          36.0,
+          36.0,
+          36.0,
+          36.0
+        ],
+        "retained_words": [
+          445.0,
+          492.0,
+          502.0,
+          514.0,
+          572.0
+        ],
+        "lag_two_pairs": [
+          373.0,
+          420.0,
+          430.0,
+          442.0,
+          500.0
+        ]
+      },
+      "positive_partitions": 16
+    },
+    "48": {
+      "full_vs_rank_one": {
+        "estimate_pct": 12.018134211263797,
+        "ci95_pct": [
+          5.229609165562149,
+          21.607286930463175
+        ]
+      },
+      "full_vs_training_mean": {
+        "estimate_pct": 27.75000326796531,
+        "ci95_pct": [
+          10.250268766731752,
+          37.752713583748395
+        ]
+      },
+      "rank_one_vs_training_mean": {
+        "estimate_pct": 19.383936174708122,
+        "ci95_pct": [
+          1.7009539174975534,
+          28.65806510897596
+        ]
+      },
+      "full_model_excess_loss_relative_to_all": {
+        "estimate_pct": 18.668123401904612,
+        "ci95_pct": [
+          12.250065607752832,
+          28.704371638964954
+        ]
+      },
+      "workload_quantiles": {
+        "observed_sentences": [
+          48.0,
+          48.0,
+          48.0,
+          48.0,
+          48.0
+        ],
+        "retained_words": [
+          592.0,
+          656.0,
+          670.0,
+          685.0,
+          758.0
+        ],
+        "lag_two_pairs": [
+          496.0,
+          560.0,
+          574.0,
+          589.0,
+          662.0
+        ]
+      },
+      "positive_partitions": 16
+    },
+    "all": {
+      "full_vs_rank_one": {
+        "estimate_pct": 18.319530824843,
+        "ci95_pct": [
+          8.896498198996866,
+          33.669799256725256
+        ]
+      },
+      "full_vs_training_mean": {
+        "estimate_pct": 39.06034783935358,
+        "ci95_pct": [
+          20.772714034986915,
+          50.46080213250518
+        ]
+      },
+      "rank_one_vs_training_mean": {
+        "estimate_pct": 27.999655265806584,
+        "ci95_pct": [
+          4.177577599097714,
+          36.44574358475746
+        ]
+      },
+      "full_model_excess_loss_relative_to_all": {
+        "estimate_pct": 0.0,
+        "ci95_pct": [
+          0.0,
+          0.0
+        ]
+      },
+      "workload_quantiles": {
+        "observed_sentences": [
+          52.0,
+          91.0,
+          105.0,
+          134.0,
+          178.0
+        ],
+        "retained_words": [
+          681.0,
+          1254.0,
+          1434.0,
+          1844.0,
+          2452.0
+        ],
+        "lag_two_pairs": [
+          577.0,
+          1070.0,
+          1223.0,
+          1579.0,
+          2096.0
+        ]
+      },
+      "positive_partitions": 16
+    }
+  },
+  "gain_difference_48_minus_12": {
+    "estimate_pp": 8.810491893336025,
+    "ci95_pp": [
+      4.562698283690575,
+      17.71918206311399
+    ]
+  },
+  "checks": {
+    "full_anchor_reproduced": true,
+    "fixed_target_mean_loss_across_depths": true,
+    "maximum_direct_reference_loss_difference": 3.410605131648481e-13
+  }
+}

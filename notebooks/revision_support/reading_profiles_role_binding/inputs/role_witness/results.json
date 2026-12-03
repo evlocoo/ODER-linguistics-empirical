@@ -1,0 +1,69 @@
+{
+  "matched_models": {
+    "terminal_accuracy": [
+      {
+        "slot": null,
+        "stationary_accuracy": 0.69616,
+        "no_loss_accuracy": 0.69616
+      },
+      {
+        "slot": 3,
+        "stationary_accuracy": 0.7351,
+        "no_loss_accuracy": 0.7351
+      },
+      {
+        "slot": 2,
+        "stationary_accuracy": 0.7126,
+        "no_loss_accuracy": 0.7125999999999999
+      },
+      {
+        "slot": 1,
+        "stationary_accuracy": 0.7036,
+        "no_loss_accuracy": 0.7036
+      },
+      {
+        "slot": 0,
+        "stationary_accuracy": 0.7,
+        "no_loss_accuracy": 0.7
+      }
+    ],
+    "fixed_return": {
+      "stationary": {
+        "immediate": 0.7225,
+        "delayed": 0.7036,
+        "difference": 0.018900000000000028
+      },
+      "no_loss": {
+        "immediate": 0.6662305242915525,
+        "delayed": 0.7036,
+        "difference": -0.03736947570844751
+      }
+    },
+    "stationary_endpoint_loss": 0.22428,
+    "stationary_endpoint_gain": 0.18648,
+    "no_loss_mask_acquisition_rates": [
+      0.14303912408102812,
+      0.13096654284675888,
+      0.10013162306975162,
+      0.0186090457028511
+    ],
+    "no_loss_visible_rate": 0.15575789648880278,
+    "zero_loss_v_fourth": "13058797375/24349069152",
+    "stationary_acquisition": 0.366516292749662,
+    "stationary_loss": 0.549774439124493
+  },
+  "stationary_grid_cases": 2916,
+  "exact_endpoint_grid_cases": 1260,
+  "four_cell_mixture": {
+    "mixture": [
+      0.79,
+      0.682,
+      0.6376,
+      0.61468
+    ],
+    "minimax_radius": 0.0011469142545057346,
+    "offset": 0.5995063469675599,
+    "amplitude": 0.18934673877793431,
+    "q": 0.44173228346456694
+  }
+}

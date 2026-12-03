@@ -1,0 +1,66 @@
+{
+  "retained_readers": 94,
+  "partitions": 125,
+  "results": [
+    {
+      "seed": 260111,
+      "injected_log_time_contrast_sd": 0.0,
+      "held_out_gain": -0.024203289509184378
+    },
+    {
+      "seed": 260111,
+      "injected_log_time_contrast_sd": 0.008,
+      "held_out_gain": 0.3814122455210699
+    },
+    {
+      "seed": 260111,
+      "injected_log_time_contrast_sd": 0.02,
+      "held_out_gain": 0.8285396986736446
+    },
+    {
+      "seed": 260111,
+      "injected_log_time_contrast_sd": 0.05,
+      "held_out_gain": 0.9678087486795097
+    },
+    {
+      "seed": 260112,
+      "injected_log_time_contrast_sd": 0.0,
+      "held_out_gain": -0.019305540147965594
+    },
+    {
+      "seed": 260112,
+      "injected_log_time_contrast_sd": 0.008,
+      "held_out_gain": 0.41703893173848217
+    },
+    {
+      "seed": 260112,
+      "injected_log_time_contrast_sd": 0.02,
+      "held_out_gain": 0.825341842200181
+    },
+    {
+      "seed": 260112,
+      "injected_log_time_contrast_sd": 0.05,
+      "held_out_gain": 0.9647893534193572
+    },
+    {
+      "seed": 260113,
+      "injected_log_time_contrast_sd": 0.0,
+      "held_out_gain": -0.02968718555532668
+    },
+    {
+      "seed": 260113,
+      "injected_log_time_contrast_sd": 0.008,
+      "held_out_gain": 0.437656795954257
+    },
+    {
+      "seed": 260113,
+      "injected_log_time_contrast_sd": 0.02,
+      "held_out_gain": 0.8473332120155803
+    },
+    {
+      "seed": 260113,
+      "injected_log_time_contrast_sd": 0.05,
+      "held_out_gain": 0.9699165002854994
+    }
+  ]
+}

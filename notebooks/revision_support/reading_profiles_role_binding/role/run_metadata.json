@@ -1,0 +1,87 @@
+{
+  "seed": 20261201,
+  "reps_per_cell": 1200,
+  "simulated_datasets": 64800,
+  "designs": [
+    [
+      40,
+      40,
+      10
+    ],
+    [
+      80,
+      40,
+      10
+    ],
+    [
+      80,
+      80,
+      10
+    ],
+    [
+      80,
+      80,
+      20
+    ],
+    [
+      160,
+      80,
+      20
+    ],
+    [
+      160,
+      80,
+      40
+    ],
+    [
+      320,
+      160,
+      40
+    ],
+    [
+      640,
+      320,
+      40
+    ]
+  ],
+  "scenarios": {
+    "primary": [
+      1,
+      0.94,
+      0.94
+    ],
+    "low_slope": [
+      0.5,
+      0.94,
+      0.94
+    ],
+    "high_slope": [
+      2,
+      0.94,
+      0.94
+    ],
+    "lower_completion": [
+      1,
+      0.88,
+      0.88
+    ],
+    "early_less_on_time": [
+      1,
+      0.915,
+      0.94
+    ],
+    "early_more_on_time": [
+      1,
+      0.965,
+      0.94
+    ]
+  },
+  "early_correct_on_time": {
+    "turnover": 0.7225,
+    "acquisition": 0.6662305242915525,
+    "null": 0.7036
+  },
+  "delayed_correct_on_time": 0.7036,
+  "compliance_reference": 0.94,
+  "numpy": "2.3.5"
+}
