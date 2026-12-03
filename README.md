@@ -264,6 +264,6 @@ The released analysis keeps the operator registries, predicted directions, measu
 
 Git and the archived release identify the released source; the verifier checks the frozen protocol, required outputs, and manuscript-facing claims.
 
-## Citation and license
+## License
 
 The code and documentation are released under the MIT License; see `LICENSE`.
