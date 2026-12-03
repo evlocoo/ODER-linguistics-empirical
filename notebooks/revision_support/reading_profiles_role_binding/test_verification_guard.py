@@ -1,4 +1,5 @@
 """Reject a corrupted temporary output under ordinary and optimized Python."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -25,6 +26,11 @@ def main():
             dest = output/target
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT/source, dest)
+        path = output/'immediate/results.json'
+        data = json.loads(path.read_text())
+        archive = ROOT/'inputs/UCL_Frequency_Sensitivity.zip'
+        data['input_archive_sha256'] = hashlib.sha256(archive.read_bytes()).hexdigest()
+        path.write_text(json.dumps(data), encoding='utf-8')
         command = [str(ROOT/'reproduce_all.py'), '--compare-only', '--output', str(output)]
         env = dict(os.environ, PYTHONUTF8='1')
         env.pop('PYTHONOPTIMIZE', None)
@@ -32,8 +38,6 @@ def main():
         if good.returncode or '"status": "PASS"' not in good.stdout:
             raise RuntimeError('Unaltered control failed')
         (output/'comparison.json').unlink()
-        path = output/'immediate/results.json'
-        data = json.loads(path.read_text())
         data['models']['flexible']['augmented_vs_rival']['joint']['gain_percent'] += 1.0
         path.write_text(json.dumps(data), encoding='utf-8')
         for options in ([], ['-O']):

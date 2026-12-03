@@ -14,6 +14,7 @@ if not __debug__:
     raise RuntimeError('Verification requires assertions enabled; run Python without -O, -OO, or PYTHONOPTIMIZE.')
 
 ROOT = Path(__file__).resolve().parent
+UCL_ARCHIVE = ROOT / 'inputs/UCL_Frequency_Sensitivity.zip'
 ATOL, RTOL = 1e-8, 1e-9
 
 
@@ -69,7 +70,12 @@ def compare_outputs(output):
     for reference, generated in pairs:
         loader = csv_rows if reference.endswith('.csv') else lambda p: json.loads(p.read_text(encoding='utf-8'))
         stats = {'numbers': 0, 'max_absolute_difference': 0.0}
-        compare(loader(ROOT/reference), loader(output/generated), reference, stats)
+        expected = loader(ROOT/reference)
+        if reference == 'immediate/expected/results.json':
+            # The transport ZIP is regenerated locally. Its checksum records the
+            # actual run input, while the archived numerical reference stays frozen.
+            expected['input_archive_sha256'] = hashlib.sha256(UCL_ARCHIVE.read_bytes()).hexdigest()
+        compare(expected, loader(output/generated), reference, stats)
         report['comparisons'][reference] = stats
     report['status'] = 'PASS'
     (output/'comparison.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
@@ -105,7 +111,7 @@ def main():
             json.loads(completed.stdout)
             (output/json_output).write_text(completed.stdout, encoding='utf-8')
         print(f'Completed {label}', flush=True)
-    archive = ROOT/'inputs/UCL_Frequency_Sensitivity.zip'
+    archive = UCL_ARCHIVE
     run('immediate', ROOT/'immediate/reproduce.py', '--archive', archive, '--output', output/'immediate')
     run('depth', ROOT/'depth/run.py', '--inputs', archive, '--output', output/'depth.json')
     shutil.copytree(ROOT/'role', output/'role')
