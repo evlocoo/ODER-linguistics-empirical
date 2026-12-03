@@ -16,7 +16,7 @@ python reproduce_all.py
 
 The runner calls the supplied scripts with one BLAS thread and compares every field in all eight reference outputs. It requires an empty `rerun/` directory and leaves references untouched. Generated arrays, tables, JSON, logs, and `comparison.json` go into ignored `rerun/`. Choose another empty output directory with `--output PATH`. To compare a completed run again, use `python reproduce_all.py --compare-only`.
 
-All numerical inputs are included in [the UCL input archive](inputs/UCL_Frequency_Sensitivity.zip). Its original data documentation, predictor provenance, code, and license remain inside. No network access is required after dependency installation. The [role witness](inputs/role_witness/verify.py) supplies the early and delayed probabilities. Original licenses and dataset terms apply; see the repository LICENSE and the archive's LICENSE and input README.
+Prepare the UCL inputs once using the [repository quick start](../../../README.md#quick-start-reproduce-the-revision). Setup builds the local `inputs/UCL_Frequency_Sensitivity.zip` from the verified publisher supplement, the fixed numerical predictors, and the supplied [frequency code and references](inputs/UCL_Frequency_Code_and_Reference.zip). All analyses then run offline. The [role witness](inputs/role_witness/verify.py) supplies the early and delayed probabilities.
 
 ## Analysis index
 

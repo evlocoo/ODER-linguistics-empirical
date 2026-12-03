@@ -1,6 +1,6 @@
 # Independent verification
 
-These checks reproduce the two UCL target constructions from the original word-level responses and test calibration of the prospective role simulation under its stated null. The UCL checks use the three tables already included in UCL_Frequency_Sensitivity.zip. The only additional UCL input is the archived sentence assignment table in reference/sentence_splits.csv. Its SHA-256 is 28837e6bab527da0c4e239f0e2624c59811e014bb34b7d67b1e86c464e20d9e5.
+These checks reproduce the two UCL target constructions from the original word-level responses and test calibration of the prospective role simulation under its stated null. The UCL checks use the three tables prepared in UCL_Frequency_Sensitivity.zip by the [repository setup](../../../../README.md#quick-start-reproduce-the-revision). The only additional UCL input is the archived sentence assignment table in reference/sentence_splits.csv. Its SHA-256 is 28837e6bab527da0c4e239f0e2624c59811e014bb34b7d67b1e86c464e20d9e5.
 
 Run the immediate analysis first to create its design and score arrays. From the parent directory of verification, use the following commands. Replace the two example paths with the locations of the shared companion and the immediate analysis output. These programs require NumPy, pandas and SciPy.
 

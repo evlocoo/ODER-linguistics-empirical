@@ -10,7 +10,7 @@ Extract the full archive and open its top-level directory. With Python 3.12 and 
 python reproduce.py
 ```
 
-For a fresh Python environment, first run `python -m pip install -r requirements.txt`. All study inputs are included. The command runs offline, checks the file fingerprints, rebuilds the analyses and compares every result with the archived JSON in [expected](expected/). It writes the verified files to `results/`. Use `--output DIRECTORY` for a different destination. The temporary directory holds the Natural Stories word-pair design during execution.
+For a fresh Python environment, first run `python -m pip install -r requirements.txt`. Prepare the UCL inputs once using the [repository quick start](../../../README.md#quick-start-reproduce-the-revision). The command runs offline, checks the file fingerprints, rebuilds the analyses and compares every result with the archived JSON in [expected](expected/). It writes the verified files to `results/`. Use `--output DIRECTORY` for a different destination. The temporary directory holds the Natural Stories word-pair design during execution.
 
 | Question | Main result file | What the comparison measures |
 |---|---|---|

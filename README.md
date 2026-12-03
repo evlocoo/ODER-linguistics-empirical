@@ -12,10 +12,13 @@ Reproducing **the revision alone requires Python 3.12**. In a fresh Python 3.12 
 
 ```sh
 python -m pip install -r notebooks/revision_support/requirements.txt
+python notebooks/revision_support/ucl/fetch_source.py
 python reproduce_revision.py
 ```
 
-The revision workflow runs **offline after dependency installation**. It checks the vertical-blink analysis from the included participant scores. Rebuilding those scores from raw EEG requires the original recordings. The command runs notebooks 05–07, the three reading tests, operator checks and their verifier, Notebook 09’s default full run, the frequency and reverse comparisons, the corrupt-output test, the vertical-blink checks, and the root release verifier. Each stage is printed; a failure stops the command with a nonzero exit and the stage name.
+Internet access is required to install dependencies and, once, to obtain the UCL publisher supplement. If you already have the publisher ZIP, replace the fetch command with `python notebooks/revision_support/ucl/fetch_source.py --archive PATH_TO_PUBLISHER_ZIP`. Setup verifies the pinned SHA-256 before extracting anything and builds the local word tables from verified source records and the supplied numerical predictors. The revision workflow then runs **offline**, including frequency sensitivity. Keep the ignored `inputs/ucl/publisher-supplement.zip` for future runs. See [input sources and reuse terms](SOURCES.md).
+
+The revision checks the vertical-blink analysis from the included participant scores. Rebuilding those scores from raw EEG requires the original recordings. The command runs notebooks 05–07, the three reading tests, operator checks and their verifier, Notebook 09’s default full run, the frequency and reverse comparisons, the corrupt-output test, the vertical-blink checks, and the root release verifier. Each stage is printed; a failure stops the command with a nonzero exit and the stage name.
 
 Run `python reproduce_revision.py` again to repeat the entire sequence. Before each run, existing generated folders are moved into ignored `.revision-runs/<run>/previous/`; the previous executed Notebook 09 and root validation reports are copied there too. Nothing is deleted. Current results stay at their documented locations. Stage logs and a concise verification summary are saved in `.revision-runs/<run>/`. Run one instance at a time in a checkout.
 
@@ -35,10 +38,11 @@ The [reading profiles and role-binding companion](notebooks/revision_support/rea
 python -m venv .venv
 # Activate .venv, then:
 python -m pip install -r notebooks/revision_support/reading_profiles_role_binding/requirements.txt
+python notebooks/revision_support/ucl/fetch_source.py
 python notebooks/revision_support/reading_profiles_role_binding/reproduce_all.py
 ```
 
-Outputs go to `notebooks/revision_support/reading_profiles_role_binding/rerun/`; the supplied references stay unchanged. All inputs for these new analyses are included. Their environment is separate from the original ten-notebook release described below.
+Outputs go to `notebooks/revision_support/reading_profiles_role_binding/rerun/`; the supplied references stay unchanged. UCL inputs are prepared through the same setup as the full revision. Their environment is separate from the original ten-notebook release described below.
 
 ## Earlier reading-profile analyses and three tests
 
@@ -59,6 +63,7 @@ From the repository root in the Python 3.12 environment above:
 
 ```sh
 python -m pip install -r notebooks/revision_support/requirements.txt
+python notebooks/revision_support/ucl/fetch_source.py
 python notebooks/reproduce.py 05 06 07
 python notebooks/revision_support/reading_three_tests/reproduce.py
 python notebooks/revision_support/operator_checks/checks.py --release . --corpus notebooks/revision_support/reading_three_tests/data/naturalstories --output notebooks/reproduced/operator_checks.json
@@ -72,7 +77,7 @@ python notebooks/revision_support/vertical_blink/verify_statistics.py
 python verify_release.py
 ```
 
-These commands use included inputs and run offline after installation. Notebooks 05–07 write fresh copies to ignored `notebooks/reproduced/`; their distributed reading copies remain in `notebooks/executed/`. The three-test package writes six checked JSON files to its ignored `results/`. Notebook 09 executes its default full-run path and saves `notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb`; its computations write to the companion's ignored `rerun/`, which must be empty for a fresh run. The frequency check reuses the included archive and separately compares 222 values. The root verifier writes its validation reports and retains all original checks.
+After dependencies and the UCL supplement are in place, these commands run offline. Notebooks 05–07 write fresh copies to ignored `notebooks/reproduced/`; their distributed reading copies remain in `notebooks/executed/`. The three-test package writes six checked JSON files to its ignored `results/`. Notebook 09 executes its default full-run path and saves `notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb`; its computations write to the companion's ignored `rerun/`, which must be empty for a fresh run. The frequency check uses the locally reconstructed frequency archive and separately compares 222 values. The root verifier writes its validation reports and retains all original checks.
 
 ### Exploratory reverse prediction
 
@@ -168,7 +173,7 @@ The principal dependencies are NumPy, pandas, SciPy, Matplotlib, MNE, pymatreade
 
 ## Original-release data setup
 
-Rerunning the original ten notebooks requires the upstream ERP CORE and Natural Stories datasets. The revision quick start above already includes its required observations and derived records.
+Rerunning the original ten notebooks requires the upstream ERP CORE and Natural Stories datasets. The revision quick start uses the verified UCL supplement and the included corpus files and derived records.
 
 ### ERP CORE N400
 
@@ -266,4 +271,4 @@ Git and the archived release identify the released source; the verifier checks t
 
 ## License
 
-The code and documentation are released under the MIT License; see `LICENSE`.
+The project’s own code and documentation are released under the [MIT License](LICENSE). The [input notices](SOURCES.md) describe the terms for third-party materials, including the [Natural Stories notice](notebooks/revision_support/reading_three_tests/data/naturalstories/NOTICE.md).

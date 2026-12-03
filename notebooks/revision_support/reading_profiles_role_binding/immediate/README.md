@@ -4,7 +4,7 @@ The analysis asks whether a reader's measured three-position profile predicts th
 
 ## Reproduction
 
-Use Python 3.12 with NumPy 2.3.5 and pandas 2.2.3. The required reference archive is UCL_Frequency_Sensitivity.zip (SHA-256 25aa72b74e284ab40ee09b7e8d4b1264ebf6b604c9ac8e6c1072ca1d25f93d6c). It supplies the word-level reading times and participant metadata from Frank et al. (2013), the displayed-word DistilGPT-2 surprisals, external English Zipf frequencies from wordfreq 3.1.1, and the original sentence, fold and profile routines. Processing runs offline.
+Use Python 3.12 with NumPy 2.3.5 and pandas 2.2.3. The [repository setup](../../../../README.md#quick-start-reproduce-the-revision) builds `inputs/UCL_Frequency_Sensitivity.zip` in the parent companion. It supplies the verified Frank et al. reading records, reconstructed DistilGPT-2 predictor table, external English Zipf frequencies from wordfreq 3.1.1, and original sentence, fold and profile routines. Processing runs offline.
 
 ```sh
 python reproduce.py --archive /path/to/UCL_Frequency_Sensitivity.zip --output run

@@ -28,7 +28,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run.py inputs reproduced
 OPENBLAS_NUM_THREADS=1 python diagnostic_intervals.py inputs reproduced
 ```
 
-Compare `reproduced/results.json` with `output/results.json`. The saved sentence partitions allow independent checking. If downloading manually, place the two original selfpacedreading text files in inputs. Source and predictor checksums and model revisions are in inputs/predictor_provenance.json. The source archive is linked in the protocol and fetch script. Optional regeneration of stimulus scores uses the scripts in scoring/, the model and tokenizer URLs in that JSON, and the listed Python packages. Original human response rows are available from the authors' supplement.
+Compare `reproduced/results.json` with `output/results.json`. The saved sentence partitions allow independent checking. To use a previously downloaded publisher ZIP, run `python fetch_source.py --archive PATH_TO_PUBLISHER_ZIP`. The setup script verifies the archive checksum, then reconstructs the displayed words and the word-bearing predictor table locally. Source and predictor checksums and model revisions are in inputs/predictor_provenance.json. The source archive is linked in the protocol and fetch script. Optional regeneration of stimulus scores uses the scripts in scoring/, the model and tokenizer URLs in that JSON, and the listed Python packages. Original human response rows are available from the authors' supplement.
 
 ## Numerical and inferential checks
 

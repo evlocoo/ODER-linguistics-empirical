@@ -30,6 +30,12 @@ python run.py raw --output rerun
 
 To independently verify the reported intervals from the included participant scores without downloading EEG, run `python verify_statistics.py`. This uses direct correlations on each participant bootstrap draw. results/paired_results.json gives unrounded point estimates and intervals. results/blink_diagnostics.json contains the fitted coefficients, event sample indices and held-out diagnostics. results/uncorrected.csv and results/corrected.csv contain the paired participant scores. reference/ contains the original assignment registry, frozen file manifest, scores, bootstrap schedule and mirror-header digests.
 
+## Input provenance and terms
+
+- [Corrected scores](results/corrected.csv), [uncorrected scores](results/uncorrected.csv), and the [archived comparator scores](reference/archive_scores.csv) supply participant-level timing and localization measurements. [Blink diagnostics](results/blink_diagnostics.json) describe the fitted correction and held-out checks. [Paired results](results/paired_results.json) record the correlations and intervals.
+- The [reference directory](reference/) includes the frozen trial assignments, original participant bootstrap schedule, original ERP input manifest, and NEMAR acquisition integrity table. These support the original analysis and recording checks. The companion includes no raw EEG or EEG headers. The standard run computes the statistics from the supplied scores. Rebuilding the scores requires acquiring the recordings using the instructions above.
+- Credit Emily S. Kappenman, Jaclyn L. Farrens, Wendy Zhang, Andrew X. Stewart, and Steven J. Luck for ERP CORE. [ERP Info](https://erpinfo.org/erp-core) states CC BY-SA 4.0 for the [original ERP CORE resources](https://doi.org/10.18115/D5JW4R). The [versioned NEMAR dataset record](https://www.nemar.org/dataset/nm000132?v=v1.1.1) lists CC BY 4.0 for its mirror, ERP CORE dataset nm000132, version 1.1.1 ([dataset DOI](https://doi.org/10.82901/nemar.nm000132)). These labels apply to the respective source distributions. The frozen companion reference materials retain their [original notice](reference/LICENSE).
+
 ## Sources
 
 - Kappenman and colleagues, ERP CORE N400 recordings and documentation. [ERP CORE](https://erpinfo.org/erp-core), [N400 OSF component](https://osf.io/29xpq/), [original BIDS release](https://doi.org/10.18112/openneuro.ds003068.v1.0.0).

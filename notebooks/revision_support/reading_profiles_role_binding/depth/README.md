@@ -4,7 +4,7 @@ This exploratory follow-up tests whether retaining two timing coordinates improv
 
 ## Reproduction
 
-Run with Python 3, NumPy, and pandas. UCL_Frequency_Sensitivity.zip and Semantic_Timing_Reproducibility_Notebooks.zip both contain the three required byte-identical inputs. A smaller ZIP containing these exact files also works. The program locates each by unique basename, checks its SHA-256 digest and checks the reconstructed 16-partition sentence assignment against the archived split table.
+Run with Python 3, NumPy, and pandas. The [repository setup](../../../../README.md#quick-start-reproduce-the-revision) builds the local UCL_Frequency_Sensitivity.zip with the three required inputs. A smaller ZIP containing these exact files also works. The program locates each by unique basename, checks its SHA-256 digest and checks the reconstructed 16-partition sentence assignment against the archived split table.
 
     python run.py --inputs /path/to/UCL_Frequency_Sensitivity.zip --output rerun.json
 
