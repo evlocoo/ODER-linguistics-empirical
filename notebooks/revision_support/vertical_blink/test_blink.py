@@ -8,8 +8,9 @@ names=["FP2","VEOG_lower","FCz","Cz","CPz","Pz"]
 beta=np.array([.20,.16,.09,.05])
 def fit(d,targets,**kw):
     return fit_blink_transfer(d,names,fs,targets,fp2="fp2",lower_eye="VEOG_lower",**kw)
-with tempfile.TemporaryDirectory() as td:
-    data=np.memmap(Path(td)/"test.fdt",dtype="<f4",mode="w+",shape=(6,75*fs),order="F")
+
+
+def check_blink_correction(data):
     centers=np.arange(1,72,2)*fs
     eye=np.zeros(data.shape[1])
     width=round(.1*fs)
@@ -45,4 +46,15 @@ with tempfile.TemporaryDirectory() as td:
     v=np.array([0,0,2,2,np.nan,1,2,2],float)
     es=_eye_steps(v,2)
     assert es[2]==2 and np.isnan(es[3:7]).all()
+
+
+with tempfile.TemporaryDirectory() as td:
+    data=np.memmap(Path(td)/"test.fdt",dtype="<f4",mode="w+",shape=(6,75*fs),order="F")
+    try:
+        check_blink_correction(data)
+    finally:
+        # NumPy memmap has no public close method. Release the file mapping before
+        # TemporaryDirectory tries to unlink test.fdt on Windows.
+        data._mmap.close()
+
 print("PASS: native F-order float32 memmap, slope recovery, held-out events, event/segment exclusions, missing amplitudes, label guards, sparse calibration and raw-scale correction.")
