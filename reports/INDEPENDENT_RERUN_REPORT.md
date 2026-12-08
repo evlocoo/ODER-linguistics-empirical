@@ -1,4 +1,6 @@
-# Independent ERP/SPR Rerun Report
+# Independent ERP/SPR Rerun Report: Original Ten-Notebook Workflow
+
+This historical report records the original release run, including its 159/159 integrity checks. For the current eleven-stage revision workflow, follow the [empirical companion quick start](../README.md#quick-start-reproduce-the-revision).
 
 ## Summary
 

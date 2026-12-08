@@ -5,7 +5,7 @@ This package contains two prospectively specified secondary sensitivity modules 
 1. `01_Unrectified_ERP_Sensitivity.ipynb` removes only zero rectification from the frozen ERP and Phase III design.
 2. `02_SPR_Clipping_and_Signed_Slope_Sensitivity.ipynb` preserves every pre-clipping SPR slope, audits clipping, and runs signed-safe and no-clipping families.
 
-The primary analyses and manuscript are unchanged. Read `config/SECONDARY_SENSITIVITIES_FROZEN_PROTOCOL.md` before the notebooks and `reports/SECONDARY_SENSITIVITY_RESULT_MEMO.md` after them.
+Read the [frozen protocol](config/SECONDARY_SENSITIVITIES_FROZEN_PROTOCOL.md) for the declared analysis rules. The [executed ERP sensitivity](notebooks/executed/01_Unrectified_ERP_Sensitivity_executed.ipynb) and [executed SPR sensitivity](notebooks/executed/02_SPR_Clipping_and_Signed_Slope_Sensitivity_executed.ipynb) contain the saved results.
 
 ## Audit Denominators and Interpretation
 

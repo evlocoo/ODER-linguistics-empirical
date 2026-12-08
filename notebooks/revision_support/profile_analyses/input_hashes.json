@@ -1,0 +1,16 @@
+{
+  "release": {
+    "outputs/phase3/erp_phase3_resolution_subject_metrics.csv": "5d29ea466ba0bc7280589782480261035d0653a26c0d9104e4ccacfc3cf67051",
+    "outputs/phase3/erp_phase3_permutation_subject_mappings.csv": "3d3937e2ed39e55df349905467250a6592054c7a9c57c10d0a0d01b374841fe8",
+    "outputs/phase3/erp_phase3_bootstrap_subject_draws.csv": "f79f312247fe1cb2a30ce6c16da2394d86b8cab2258bd00d417471e460e05c43",
+    "secondary_sensitivities/outputs/spr/spr_signed_safe_reader_strata.csv": "e532d9c3d242f8f57438bdd5c5004b6d0733f167fc5e153db16b0a973382c10c",
+    "secondary_sensitivities/outputs/spr/spr_raw_slope_registry.csv": "2782760e0e03eec314fe6e36c1228c1998ccbeebdd198be1dd02220d5fdf1818",
+    "secondary_sensitivities/outputs/spr/spr_signed_safe_shared_bootstrap_reader_weights.csv": "a2b682bae7c3aec534bd508692a8333cd4335f6d49eda2c6f775de735390b773",
+    "secondary_sensitivities/outputs/erp/erp_unrectified_resolution_subject_metrics.csv": "c2fb31c0454f5e09462ba24d6f7f0c6ed26e46b04085ab1827e59c00f841d4a7"
+  },
+  "ucl": {
+    "selfpacedreading.RT.txt": "3e198836132653675a155bdce2e6f94873ede9f1771765458d127c48abb58ff9",
+    "selfpacedreading.subj.txt": "a3f43a6343c66524d07d8a383b43c844d770882db76d22c670fb0611c542a16c"
+  },
+  "predictors_sha256": "65fe957176dc04e7bd5443a2464c1a55a1dc6413675844ee813a797491b521ab"
+}

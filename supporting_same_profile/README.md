@@ -1,5 +1,7 @@
 # Supporting Same-Profile ERP and SPR Diagnostics
 
+Both timing and localization are calculated from the same observations within each participant’s ERP profile or reader’s reading profile. These diagnostics characterize how the two measurements behave when applied to a shared profile.
+
 This module preserves the corrected ERP and self-paced reading analyses produced under `ODER_RETRIEVAL_GEOMETRY_EXTENSION_V1`. Within the relational-observability release, these notebooks carry supporting same-profile diagnostics, including pooling, desynchronization, and the ERP temporal-gradient control. They do not replace the observer-separated primary analyses.
 
 The correction applies one shared observer relabeling across every specification in a family, aligns family specifications to a documented common observer intersection, uses finite-permutation probabilities `(b + 1) / (B + 1)`, and audits formula-level operator dependence.
@@ -11,7 +13,7 @@ The `corrected_v2` suffix identifies the same-profile protocol revision implemen
 ## Contents
 
 - `notebooks/source/`: clean corrected source notebooks.
-- `notebooks/executed/`: executed notebooks used to generate the included outputs.
+- Saved results: [ERP diagnostic](notebooks/executed/ODER_ERP_N400_verification_corrected_v2_executed.ipynb) and [Natural Stories diagnostic](notebooks/executed/ODER_SPR_Natural_Stories_verification_corrected_v2_executed.ipynb).
 - `outputs/erp/`: corrected ERP outputs, manifests, and reports.
 - `outputs/spr/`: corrected SPR outputs, manifests, and reports.
 - `outputs/shared_permutation_integrity_report.csv`: combined implementation checks.

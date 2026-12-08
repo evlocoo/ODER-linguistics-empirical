@@ -40,7 +40,7 @@ The self-paced reading analysis used Natural Stories processed reading times and
 - Context handling: one completion record per story; story offsets restart at zero; each complete story contains 1,156-1,359 GPT tokens; no truncation is visible in the aligned artifact.
 - Beginning of story: each story's first GPT token has missing log probability. First display words consisting of one GPT token therefore receive missing surprisal. For multi-subtoken first words, the implementation sums the remaining finite subtokens, so their values exclude the unscored initial subtoken.
 - Case and punctuation: exact, case-sensitive display-token matching with punctuation retained; only leading spaces are stripped from GPT tokens. The sole approximate match is story 2, zone 749, `peaked`.
-- Log base: not explicitly recorded in the CSV. The implementation performs no base conversion. Treating OpenAI API log probabilities as natural logs yields surprisal in nats; this convention should be stated rather than attributed to an explicit file field.
+- Log base: not explicitly recorded in the CSV. The implementation performs no base conversion. Surprisal is expressed in nats under the convention that OpenAI API log probabilities use natural logs. The CSV does not explicitly declare that convention.
 - Subtoken aggregation: sum finite GPT-token log probabilities within each aligned display word, then multiply by -1.
 - Portable source path: `${ODER_SPR_DATA_ROOT}/probs/all_stories_gpt3.csv` or the corresponding archive member.
 
@@ -52,4 +52,4 @@ The self-paced reading analysis used Natural Stories processed reading times and
 4. A file-level declaration of logarithm base.
 5. Public analysis release tag or Git commit until the repository release is published.
 
-These fields should be labeled unavailable, not inferred more strongly than the artifact permits.
+The available artifacts do not establish these fields.
