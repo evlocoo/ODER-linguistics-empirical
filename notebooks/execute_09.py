@@ -20,6 +20,11 @@ def clean_outputs(notebook):
 def main():
     if not __debug__:
         raise RuntimeError('Run verification without Python optimization')
+    if sys.platform == 'win32':
+        # ZeroMQ needs add_reader. Use a selector directly so Tornado does
+        # not need a second event loop thread during Windows kernel shutdown.
+        import asyncio
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     import nbformat
     from nbclient import NotebookClient
     source = ROOT/'notebooks/source/09_Reading_Profiles_and_Role_Binding.ipynb'

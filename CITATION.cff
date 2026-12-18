@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use these computational artifacts, cite the associated paper and this release."
 title: "Relational Observability of Semantic Timing: Neural Timing Across Trials and Reader Profiles Across Texts"
 type: software
+version: "1.2.0"
 authors:
   - family-names: "Cooper"
     given-names: "Evlondo"

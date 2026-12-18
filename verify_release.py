@@ -376,6 +376,15 @@ def main() -> int:
         "scientific_status": "post-diagnostic; nonblocking",
     })
 
+    sys.path.insert(0,str(ROOT/'notebooks/revision_support/timing'))
+    from verify import check
+    for key,number in [('reporting','09'),('neural','10'),('reading','11')]:
+        try:
+            check(key,number)
+            detail = 'matched'
+        except Exception as exc:
+            detail = str(exc)
+        add(rows,'TIMING-'+number,'manuscript_and_saved_tables',detail,'matched',detail=='matched')
     write_reports(rows)
     return 0 if all(row["status"] == "PASS" for row in rows) else 1
 
@@ -385,12 +394,21 @@ def write_reports(rows):
     pd.DataFrame(rows).to_csv(reports / "release_integrity_report.csv", index=False)
     failures = [row for row in rows if row["status"] == "FAIL"]
     missing = [row for row in rows if row["status"] == "MISSING"]
-    lines = ["# Release Validation Report", "", "## Computational integrity", "", f"Hard failures: {len(failures)}", f"Unresolved post-diagnostic artifacts: {len(missing)}", "", "## Scientific status", "", "Locked ERP and SPR values, frozen Phase III contrasts, secondary-sensitivity results, and post-diagnostic tie analyses are reported separately. The secondary modules do not replace or alter the locked primary and Phase III records.", "", "## Warnings", ""]
+    lines = ["# Release Validation Report", "", "## Computational integrity", "", f"Hard failures: {len(failures)}", f"Unresolved post-diagnostic artifacts: {len(missing)}", "", "## Scientific status", "", "Locked ERP and SPR values, frozen Phase III contrasts, secondary-sensitivity results, and post-diagnostic tie analyses are reported separately. The secondary modules do not replace or alter the locked primary and Phase III records.", "", "## Verifier warnings", ""]
     if failures or missing:
         lines.extend(f"- {row['check_id']}: {row['actual']}" for row in failures + missing)
     else:
         lines.append("- None.")
+    lines.extend(["", "## Notebook execution warnings", "",
+                  "The verifier checks saved artifacts. Historical kernel output in the original ERP and reading notebooks includes undefined correlations, empty surprisal groups and a pandas deprecation. See the [execution notes](../README.md#historical-execution-notes) for interpretation."])
     (reports / "RELEASE_VALIDATION_REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+    passed = sum(row["status"] == "PASS" for row in rows)
+    message = f"Verification complete: {passed}/{len(rows)} checks passed."
+    if failures or missing:
+        message += f" {len(failures)} failed, {len(missing)} missing."
+    print(message)
 
 
 if __name__ == "__main__":

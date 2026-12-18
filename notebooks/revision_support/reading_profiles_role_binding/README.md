@@ -2,6 +2,8 @@
 
 These analyses ask what current-word processing explains about UCL reader profiles, how calibration depth changes prediction, and what a single-probe role-binding experiment could distinguish. The UCL comparisons reuse observed reading times; the role results are synthetic predictions under stipulated assumptions, not participant evidence.
 
+[Notebook 09](../../executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb) pairs the simulation with [analytical checks on reporting and preparation](../timing/README.md). The standalone command below reproduces the original comparison.
+
 ## Run the companion
 
 Use Python 3.12. First prepare dependencies and the UCL inputs once using the [empirical companion quick start](../../../README.md#quick-start-reproduce-the-revision). Setup builds the local `inputs/UCL_Frequency_Sensitivity.zip` from the verified publisher supplement, numerical predictors, and the supplied [frequency code and references](inputs/UCL_Frequency_Code_and_Reference.zip).
@@ -23,7 +25,7 @@ The runner works offline after setup, uses one BLAS thread, and compares every f
 | Role-binding design | [What can the single-probe experiment distinguish?](role/README.md) | [Operating characteristics](role/operating_characteristics.csv), [variance checks](role/variance_check.csv) |
 | Independent checks | [Word-level reconstruction and simulation calibration](verification/README.md) | [Behavioral checks](verification/behavioral_check.json), [role checks](verification/role_check.json) |
 
-The [notebook entry point](../../source/09_Reading_Profiles_and_Role_Binding.ipynb) calls the same runner and displays its results. Install `requirements-notebook.txt` in addition to the scientific dependencies to execute it. Source notebook outputs are cleared; the notebook writes only into `rerun/`.
+The [notebook entry point](../../source/09_Reading_Profiles_and_Role_Binding.ipynb) calls the same runner and displays selected results. Use the [revision requirements](../requirements.txt). The original analyses write to `rerun/` and the separate reporting calculations write to `notebooks/reproduced/timing/` under the companion root.
 
 ## Individual commands
 

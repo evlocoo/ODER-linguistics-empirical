@@ -1,0 +1,21 @@
+# Timing, reading and reporting
+
+Run the [Python 3.12 workflow](../../../README.md#quick-start-reproduce-the-revision) from the companion root. With the dependencies and publisher supplement prepared, `python notebooks/reproduce.py 10 11` reruns the neural and reading comparisons. Notebook 10 alone requires only the distributed records and Python dependencies. Use `python notebooks/execute_09.py` for the original full simulation plus the reporting analysis, starting with an empty or absent `reading_profiles_role_binding/rerun/` under revision support. The top-level runner preserves prior results automatically.
+
+[Reference exports](../../../outputs/timing/) contain aggregate results. Fresh files go under `notebooks/reproduced/timing/`. [Table checks](tables.py) require matching fields and dimensions and compare every number with absolute and relative tolerances of 1e-8. [Release checks](verify.py) compare the printed tables with those exports and independently check the manuscript values at their stated precision. Run without Python optimization.
+
+## Peak timing
+
+[Neural calculations](neural.py) use the two halves of each participant in the same order. In `neural.json`, directions are A to B and B to A. Entries under `timing` give both directions and the Fisher-combined correlation. The last two rows show separate lower and upper assignments, each attainable simultaneously in both directions. The two flat halves retain the original tie rules. Permuting the sample indices preserves the indicators for membership in every window, so the result holds without access to voltages.
+
+The [recordings](../../../SOURCES.md) are necessary to rebuild the waveforms behind the primary, unrectified and [blink-corrected](../vertical_blink/README.md) scores. Use the [original environment](../../../README.md#original-release-software-environment) for the first two. The new calculations begin at the released measurements.
+
+## Reader prediction and matched windows
+
+[Middle-position prediction](middle.py) reuses the [profile estimator](../ucl/profiles.py) and recorded sentence assignments. In `reading.json`, the first three entries for each slope specification give the estimate and lower and upper reader limits in percent. Partition losses index partition, rule (endpoints then all positions), and target (displacement, curvature, joint). For each reader fold the input sentences and target sentences are complementary. Test readers contribute to neither training coefficients nor scales. Repeating rows literally checks the bootstrap calculations against independent least squares.
+
+[Matched windows](windows.py) use the original token alignment and reader cohort. At each focal position t the after contrast is time at t+2 minus time at t+1. Before uses t−2 minus t−1. Each correlation triplet gives the median across partitions and the two reader limits. The successive-response check first removes the nine local covariates and intercept separately within each story. Direct least squares on the original observation rows gives residuals for the nuisance design and for the full design including focal surprisal. This handles rank-deficient stories without dividing by the residual variance of a single predictor. Notebook 11 checks the residual products on four- and five-row examples before fitting the observed data. Its error reductions pool both directions within each partition.
+
+## Reporting and access
+
+[Reporting calculations](reporting.py) check the single-probe construction across piecewise constant rates. The elapsed time and rates may change from segment to segment. For each starting fraction the program also evolves the original probability directly. The same accuracy can accompany different access fractions because reliability changes. Each wait in `reporting.json` lists weak then strong preparation. The two deadline changes are probabilities, first under analytical choice rates and then under the simulation's baseline joint success rates. The independent linear program tries to assign probability mass to all admissible deterministic trial types. The comparisons test examples of the analytical conditions in the paper. They supply no empirical measurements.

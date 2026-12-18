@@ -22,3 +22,11 @@ The scientific protocol, operator registries, seeds, and interpretation rules we
 Raw public datasets are not included. Set `ODER_ERP_DATA_ROOT` and `ODER_SPR_DATA_ROOT` to local ERP CORE and Natural Stories data locations before rerunning.
 
 Within the integrated empirical release, these modules run after notebooks `00A` through `04`. The ERP module reads the frozen Phase III protocol from `config/` and the locked rectified outputs from `outputs/phase3/`. The SPR module reads the locked clipped-family summary from `outputs/spr/`. Those inherited artifacts remain in their primary release locations and are not duplicated inside this directory. The loaders also retain compatibility with the earlier standalone repository layout. `run_release.py` supplies the integrated paths automatically; set `ODER_SECONDARY_SENSITIVITY_ROOT` and `ODER_PRIMARY_RELEASE_ROOT` only when running the modules outside that runner.
+
+## Which draws contribute to the clipping-inactive interval?
+
+The clipping-inactive comparison gave *r* = .206 with a 95% reader interval of [.044, .363]. The two strata share some readers and together contain 40 distinct readers. Each of 2,000 Poisson draws assigns one multiplicity to each reader. A stratum contributes only if those multiplicities sum to at least 30 within it. Individual correlations must also be finite.
+
+Across the draws, 1,082 supplied all 1,250 estimates, 503 supplied some and 415 supplied none. The interval uses the 1,585 nonempty draws. The median in each draw summarizes the available estimates on the Fisher scale.
+
+[Reader strata](outputs/spr/spr_no_clipping_subset_reader_strata.csv) · [Bootstrap estimates](outputs/spr/spr_no_clipping_subset_shared_bootstrap.csv)

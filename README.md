@@ -1,19 +1,10 @@
 # Relational Observability of Semantic Timing: Neural Timing Across Trials and Reader Profiles Across Texts
 
-Two readers can show the same change in slowing from the first word position to the third. Their paths can still differ at the middle word. Does knowing that middle point help predict how the same person will read a different set of sentences?
+**Computational companion · v1.2.0**
 
-In the prespecified UCL test, it did. Across 54 readers, a model that used both the endpoint change and the middle word’s departure from a straight line reduced held-out prediction error by **18.32%** compared with the best fitted one-dimensional linear model. When word positions were counted exactly as displayed, the gain was 17.42%. Adjusting that same analysis for word and sentence properties gave 2.90% (95% reader interval −3.77% to 9.77%). How much of it can be attributed specifically to word surprisal remains open. [UCL results and sensitivity analyses](notebooks/revision_support/ucl/README.md)
+When someone responds late to one set of words, what can we predict about their response to other words? The EEG study follows participants across separate trials. The reading studies follow readers across texts. Open any of the 16 executed notebooks to inspect the results without installing Python. Start with the [trial comparison](notebooks/executed/01_ERP_Observer_Separated_Recovery_executed.ipynb) or the [reading profiles](notebooks/executed/06_UCL_Reading_Profile_Transfer_executed.ipynb).
 
-The EEG analysis asks a related question on a different time scale. In ERP CORE, participants whose relatedness difference wave peaked later on one half of their trials tended to show more late relative to early activity on the other half. Here the repeated measurement is a participant reading new word pairs. In the reading-time analyses it is a reader encountering other texts. [See the cross-half EEG comparison](notebooks/executed/01_ERP_Observer_Separated_Recovery_executed.ipynb).
-
-## Inspect the saved results
-
-- **Follow a reader across texts.** [Start with the Natural Stories story splits](notebooks/executed/02_SPR_Observer_Separated_Recovery_executed.ipynb), then [compare readers whose profiles differ at the middle word](notebooks/executed/05_Reading_and_ERP_Extensions_executed.ipynb). [Inspect the prespecified test on UCL sentences](notebooks/executed/06_UCL_Reading_Profile_Transfer_executed.ipynb). Both models in that test were fitted in UCL. [See what transfers between corpora](notebooks/executed/07_Reading_Profile_and_ERP_Comparisons_executed.ipynb) in the later exploratory comparisons.
-- **Follow a participant across trials.** [Compare peak timing on one half with the distribution of activity on the other](notebooks/executed/01_ERP_Observer_Separated_Recovery_executed.ipynb). [Repeat the comparison at coarser time resolutions](notebooks/executed/04_ERP_Temporal_Compression_executed.ipynb). [Read the EEG and reading-time results side by side](notebooks/executed/03_Cross_Surface_Relational_Synthesis_executed.ipynb).
-- **Examine what else predicts reading time.** The [three reading tests](notebooks/revision_support/reading_three_tests/README.md) examine lexical and positional profiles, usual speed, and dependency load. [Notebook 09 examines word predictors and the amount of text available to measure a reader’s profile](notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb).
-- **Inspect the proposed role-binding experiment.** The last part of [Notebook 09](notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb) simulates one question per trial about who did what. The reported accuracies are predictions under the specified access and reporting assumptions. The experiment has yet to be run.
-
-For the measurement definitions and supporting checks, see the [original notebook sequence](#original-release-ten-notebooks), the [operator checks](notebooks/revision_support/operator_checks/results.json), and the [vertical-blink analysis](notebooks/revision_support/vertical_blink/README.md). To run the analyses, begin below.
+The [v1.1.0 archive](https://doi.org/10.5281/zenodo.24981737) preserves the earlier analyses. This version extends Notebook 09 and adds Notebooks 10 and 11. The new comparisons are exploratory, mathematical or simulated.
 
 ## Quick start: reproduce the revision
 
@@ -25,9 +16,29 @@ python notebooks/revision_support/ucl/fetch_source.py
 python reproduce_revision.py
 ```
 
-Install the dependencies and obtain the UCL publisher supplement once. These steps require internet access unless you already have the packages and the publisher ZIP. To use a local ZIP, run `python notebooks/revision_support/ucl/fetch_source.py --archive PATH_TO_PUBLISHER_ZIP`. Setup verifies the archive’s SHA-256 before preparing the inputs. Keep the cached supplement under `inputs/ucl/` to rerun all eleven stages offline.
+Install the dependencies and obtain the UCL publisher supplement once. These steps require internet access unless you already have the packages and the publisher ZIP. To use a local ZIP, run `python notebooks/revision_support/ucl/fetch_source.py --archive PATH_TO_PUBLISHER_ZIP`. Setup verifies the archive’s SHA-256 before preparing the inputs. Setup creates the local reading and participant tables, displayed words, word-bearing predictors and `UCL_Frequency_Sensitivity.zip`. The distributed frequency archive contains only code and references. Keep the cached supplement under `inputs/ucl/` to rerun all twelve stages offline.
 
-The runner prints each stage and writes `summary.json` and stage logs under `.revision-runs/<run>/`. See [input sources and reuse terms](SOURCES.md).
+For a separate check of the saved outputs, run `python verify_release.py` from the same directory. The runner prints each stage and writes `summary.json` and stage logs under `.revision-runs/<run>/`. See [input sources and reuse terms](SOURCES.md).
+
+## Central findings
+
+- **Whose trials belong together?** Among 40 ERP CORE participants, a later peak on one half went with more late relative to early activity on the other (*r* = .393). Reassigning second halves preserves the group average but changes the pairing. The average alone cannot recover that association. [Participant pairing](notebooks/executed/01_ERP_Observer_Separated_Recovery_executed.ipynb) · [Reassignment](notebooks/executed/07_Reading_Profile_and_ERP_Comparisons_executed.ipynb)
+- **How much timing survives averaging?** [Three averages](notebooks/executed/04_ERP_Temporal_Compression_executed.ipynb) gave *r* = .396. Recording the [native peak’s third](notebooks/executed/05_Reading_and_ERP_Extensions_executed.ipynb) gave .445. Adding exact peak time within thirds raised held-out error by 6.87%. With every participant link and window mean fixed, restricted rearrangements gave native correlations from .231 to .608. These are attainable bounds under the specified permutations. [Exact timing](notebooks/executed/10_Exact_Neural_Timing_executed.ipynb)
+- **How much can one score retain?** The [Natural Stories comparison](notebooks/executed/02_SPR_Observer_Separated_Recovery_executed.ipynb) motivated tests of two features of slowing across three positions. Displacement measures the change between endpoints. Curvature captures the middle departure. In the [prespecified UCL comparison](notebooks/executed/06_UCL_Reading_Profile_Transfer_executed.ipynb), keeping both features reduced error in predicting a reader’s profile across sentences by **18.32%** against the best fitted single linear combination, which could use all three positions. After adjustment at exact displayed positions the gain over this rank-one model was 2.90%. A [separate test](notebooks/executed/07_Reading_Profile_and_ERP_Comparisons_executed.ipynb) asked about individual word times. There the gain was 0.0164%.
+- **What does the middle add?** With [pace measured on separate sentences and displacement known](notebooks/revision_support/reading_three_tests/README.md), adding curvature reduced joint error by 18.42%. With [both endpoint values and input-half pace known](notebooks/executed/11_Middle_Position_and_Matched_Windows_executed.ipynb), adding the middle slope reduced joint error by **14.93%**. Curvature error fell by 26.07% while displacement error rose by 2.86%. Each percentage uses its own baseline error. After adjustment at exact displayed positions the middle-position gain over endpoints and pace was 2.75% with an interval spanning zero. These exploratory comparisons have different baselines.
+- **Does a fitted rule travel?** A [rule learned in Natural Stories](notebooks/executed/07_Reading_Profile_and_ERP_Comparisons_executed.ipynb) reduced UCL error by 29.23% against its source-trained single-score competitor. The prespecified test fitted both rules in UCL.
+- **Before or after a word?** With [the same five displayed words](notebooks/executed/11_Middle_Position_and_Matched_Windows_executed.ipynb), adjusted downstream changes in log time recurred in both corpora. After subtracting upstream changes, the correlations were .381 in Natural Stories and .134 in UCL. Only the former interval excluded zero.
+- **Who did what to whom?** The [proposed role-binding experiment](notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb) compares immediate and delayed reports after the same second look. In the analytical example, inferring access loss requires retaining more than about 91.51% of the immediate reporting advantage above guessing. The simulation uses stipulated probabilities. No experimental responses have been collected here.
+
+## Inspect the saved results
+
+Use these three routes to trace a finding from the paper to its calculation.
+
+- **Original analyses.** The [claim-to-artifact manifest](manifests/claim_to_artifact_manifest.csv) maps 22 historical claims to notebook sources and specific result files. The [original notebook sequence](#original-release-ten-notebooks) gives the reading order.
+- **Intermediate extensions.** The [revision notebook index](notebooks/revision_support/README.md) pairs source and executed copies for Notebooks 05–07 and 09–11. Start with 05–07 for reading profiles and cross-corpus prediction, then 09 for calibration and the proposed experiment.
+- **Newest results.** The seven additional manifest rows point into [outputs/timing/](outputs/timing/). Open [reporting and preparation](outputs/timing/reporting.json) for 09, [exact neural timing](outputs/timing/neural.json) for 10 or [middle slopes and matched windows](outputs/timing/reading.json) for 11. The [analysis guide](notebooks/revision_support/timing/README.md) explains the fields and comparisons.
+
+The [cross-study synthesis](notebooks/executed/03_Cross_Surface_Relational_Synthesis_executed.ipynb) explains why the original EEG and reading estimates are reported separately.
 
 ## N400 vertical-blink sensitivity
 
@@ -71,10 +82,11 @@ python notebooks/revision_support/reading_profiles_role_binding/reverse_predicti
 python notebooks/revision_support/reading_profiles_role_binding/test_verification_guard.py
 python notebooks/revision_support/vertical_blink/test_blink.py
 python notebooks/revision_support/vertical_blink/verify_statistics.py
+python notebooks/reproduce.py 10 11
 python verify_release.py
 ```
 
-After dependencies and the UCL supplement are in place, these commands run offline. Notebooks 05–07 write fresh copies to ignored `notebooks/reproduced/`; their distributed reading copies remain in `notebooks/executed/`. The three-test package writes six checked JSON files to its ignored `results/`. Notebook 09 executes its default full-run path and saves `notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb`; its computations write to the companion's ignored `rerun/`, which must be empty for a fresh run. The frequency check uses the locally reconstructed frequency archive and separately compares 222 values. The root verifier writes its validation reports and retains all original checks.
+After dependencies and the UCL supplement are in place, these commands run offline. Notebooks 05–07 write fresh copies to ignored `notebooks/reproduced/`; their distributed reading copies remain in `notebooks/executed/`. The three-test package writes six checked JSON files to its ignored `results/`. Notebook 09 executes its default full-run path and saves `notebooks/executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb`; its computations write to the companion's ignored `rerun/`, which must be empty for a fresh run. The frequency check uses the locally reconstructed frequency archive and separately compares 222 values. Notebooks 10 and 11 save new reading copies under `notebooks/reproduced/`. The new calculations in 09–11 write JSON under `notebooks/reproduced/timing/` and compare against `outputs/timing/`. The root verifier writes its validation reports and retains all original checks.
 
 ### Exploratory reverse prediction
 
@@ -82,7 +94,7 @@ After dependencies and the UCL supplement are in place, these commands run offli
 
 The flexible model gives **−3.38% [−19.67%, −0.76%]**; the linear model gives **−3.57% [−17.62%, 0.19%]**. Negative values indicate greater held-out error after adding word predictions. This exploratory reuse of the existing losses is distinct from the original forward comparison. [Its separate reference](notebooks/revision_support/reading_profiles_role_binding/reverse_prediction_expected.json) leaves the eight original reference files and their 2,412-value comparison unchanged.
 
-For context, see the [historical nine-stage runs](notebooks/revision_support/reading_profiles_role_binding/VERIFICATION.md#one-command-referee-workflow) and the [original ten-notebook run](reports/INDEPENDENT_RERUN_REPORT.md). Use the quick start above for the current eleven-stage workflow.
+For context, see the [historical nine-stage runs](notebooks/revision_support/reading_profiles_role_binding/VERIFICATION.md#one-command-referee-workflow) and the [original ten-notebook run](reports/INDEPENDENT_RERUN_REPORT.md). Use the quick start above for the current twelve-stage workflow.
 
 <a id="original-release-where-to-begin"></a>
 
@@ -94,19 +106,19 @@ Read the six primary notebooks in order to follow the measurements from the sour
 
 | Order | Notebook | Purpose |
 |---:|---|---|
-| `00A` | [Identify the ERP CORE recordings](notebooks/source/00A_ERP_Surface_and_Operator_Verification.ipynb) | Counts the 40 participant EEG files, records their paths and hashes, and checks the required columns in the EEG measure registry. |
-| `00B` | [Identify the Natural Stories inputs](notebooks/source/00B_SPR_Surface_and_Operator_Verification.ipynb) | Locates the reading-time, displayed-word, and token-score files, hashes the input archive or directory, and checks the reading measure registry. |
-| `01` | [Pair trial halves by participant](notebooks/source/01_ERP_Observer_Separated_Recovery.ipynb) | Estimates ERP timing and localization from disjoint trial halves and tests recovery under correct participant pairing. |
-| `02` | [Pair story sets by reader](notebooks/source/02_SPR_Observer_Separated_Recovery.ipynb) | Estimates reader timing and allocation across complementary story partitions and tests the shared reader-pairing null. |
-| `03` | [Compare the two recurrence tests](notebooks/source/03_Cross_Surface_Relational_Synthesis.ipynb) | Synthesizes the locked observer-separated results from notebooks `01` and `02` without combining their effect sizes. |
-| `04` | [Coarsen the EEG time scale](notebooks/source/04_ERP_Temporal_Compression.ipynb) | Tests whether ERP recovery changes when native timing is reduced to progressively coarser temporal representations. |
+| `00A` | [Identify the ERP CORE recordings](notebooks/executed/00A_ERP_Surface_and_Operator_Verification_executed.ipynb) ([source](notebooks/source/00A_ERP_Surface_and_Operator_Verification.ipynb)) | Counts the 40 participant EEG files, records their paths and hashes, and checks the required columns in the EEG measure registry. |
+| `00B` | [Identify the Natural Stories inputs](notebooks/executed/00B_SPR_Surface_and_Operator_Verification_executed.ipynb) ([source](notebooks/source/00B_SPR_Surface_and_Operator_Verification.ipynb)) | Locates the reading-time, displayed-word, and token-score files, hashes the input archive or directory, and checks the reading measure registry. |
+| `01` | [Pair trial halves by participant](notebooks/executed/01_ERP_Observer_Separated_Recovery_executed.ipynb) ([source](notebooks/source/01_ERP_Observer_Separated_Recovery.ipynb)) | Estimates ERP timing and localization from disjoint trial halves and tests recovery under correct participant pairing. |
+| `02` | [Pair story sets by reader](notebooks/executed/02_SPR_Observer_Separated_Recovery_executed.ipynb) ([source](notebooks/source/02_SPR_Observer_Separated_Recovery.ipynb)) | Estimates reader timing and allocation across complementary story partitions and tests the shared reader-pairing null. |
+| `03` | [Compare the two recurrence tests](notebooks/executed/03_Cross_Surface_Relational_Synthesis_executed.ipynb) ([source](notebooks/source/03_Cross_Surface_Relational_Synthesis.ipynb)) | Synthesizes the locked observer-separated results from notebooks `01` and `02` without combining their effect sizes. |
+| `04` | [Coarsen the EEG time scale](notebooks/executed/04_ERP_Temporal_Compression_executed.ipynb) ([source](notebooks/source/04_ERP_Temporal_Compression.ipynb)) | Tests whether ERP recovery changes when native timing is reduced to progressively coarser temporal representations. |
 
 ### Supporting same-profile diagnostics: two notebooks
 
 These notebooks preserve the historical operator grids and the pooling, desynchronization, temporal-gradient, and related measurement-geometry diagnostics. Timing and localization are extracted from the same participant or reader profile. The results help characterize the measured surfaces but do not carry the paper's observer-separated recurrence claim.
 
-- [ERP same-profile diagnostic](supporting_same_profile/notebooks/source/ODER_ERP_N400_verification_corrected_v2.ipynb)
-- [SPR same-profile diagnostic](supporting_same_profile/notebooks/source/ODER_SPR_Natural_Stories_verification_corrected_v2.ipynb)
+- [ERP same-profile diagnostic](supporting_same_profile/notebooks/executed/ODER_ERP_N400_verification_corrected_v2_executed.ipynb) ([source](supporting_same_profile/notebooks/source/ODER_ERP_N400_verification_corrected_v2.ipynb))
+- [SPR same-profile diagnostic](supporting_same_profile/notebooks/executed/ODER_SPR_Natural_Stories_verification_corrected_v2_executed.ipynb) ([source](supporting_same_profile/notebooks/source/ODER_SPR_Natural_Stories_verification_corrected_v2.ipynb))
 
 In historical same-profile outputs, `independent_pair` denotes formula-distinct operator pairs after exact-identity, proximity, and cross-namespace-alias exclusions. It does not denote statistically independent data or observer-separated estimation.
 
@@ -114,14 +126,14 @@ In historical same-profile outputs, `independent_pair` denotes formula-distinct 
 
 These notebooks examine alternative measurement choices separately from the locked cross-surface synthesis.
 
-- [Unrectified ERP sensitivity](secondary_sensitivities/notebooks/source/01_Unrectified_ERP_Sensitivity.ipynb) tests ERP recovery without zero rectification.
-- [Signed and unclipped SPR sensitivity](secondary_sensitivities/notebooks/source/02_SPR_Clipping_and_Signed_Slope_Sensitivity.ipynb) audits clipping and reports signed and unclipped behavioral sensitivity results.
+- [Unrectified ERP sensitivity](secondary_sensitivities/notebooks/executed/01_Unrectified_ERP_Sensitivity_executed.ipynb) ([source](secondary_sensitivities/notebooks/source/01_Unrectified_ERP_Sensitivity.ipynb)) tests ERP recovery without zero rectification.
+- [Signed and unclipped SPR sensitivity](secondary_sensitivities/notebooks/executed/02_SPR_Clipping_and_Signed_Slope_Sensitivity_executed.ipynb) ([source](secondary_sensitivities/notebooks/source/02_SPR_Clipping_and_Signed_Slope_Sensitivity.ipynb)) audits clipping and reports signed and unclipped behavioral sensitivity results.
 
 ## Source and executed notebooks
 
 Source notebooks are the rerunnable analysis files. They contain the complete Markdown and code but no reference execution state.
 
-Executed notebooks preserve the completed run, including printed checks, tables, and figures. Each executed notebook has the same Markdown, code, cell IDs, and cell order as its source counterpart; only execution counts and outputs differ.
+Executed notebooks preserve the completed run, including printed checks, tables, and figures. Source and executed copies share Markdown, code, cell IDs and cell order.
 
 Open an executed notebook when you want to inspect what the analysis produced. Use the source version when you want to reproduce the computation from the public data.
 
@@ -129,7 +141,7 @@ Open an executed notebook when you want to inspect what the analysis produced. U
 
 | Path | Contents |
 |---|---|
-| `notebooks/source/` | Original primary notebooks and revision notebooks 05–07 and 09. |
+| `notebooks/source/` | Original primary notebooks and revision notebooks 05–07 and 09–11. |
 | `notebooks/executed/` | Completed reading copies with matching source cells. |
 | `supporting_same_profile/` | Two same-profile diagnostic notebooks and their outputs. |
 | `secondary_sensitivities/` | Two secondary-sensitivity notebooks and their outputs. |
@@ -168,7 +180,7 @@ Rerunning the original ten notebooks requires the upstream ERP CORE and Natural 
 
 ### ERP CORE N400
 
-Download the [ERP CORE data and analysis resources](https://doi.org/10.18115/D5JW4R) from OSF.
+Use [ERP CORE N400 on OpenNeuro, ds003068 v1.0.0](https://doi.org/10.18112/openneuro.ds003068.v1.0.0) to match the [frozen input manifest](config/phase3_erp_input_manifest_frozen.csv). The [original ERP CORE resources](https://doi.org/10.18115/D5JW4R) describe the study. For corrected scores see the separate [blink reconstruction](notebooks/revision_support/vertical_blink/README.md).
 
 Set `ODER_ERP_DATA_ROOT` to the extracted dataset directory containing the participant folders and EEGLAB records.
 
@@ -222,10 +234,13 @@ To rerun only the two secondary-sensitivity notebooks:
 python run_release.py --secondary-only
 ```
 
+The partial run writes `reports/secondary_notebook_execution_report.csv` and `reports/secondary_paper_figure_generation_report.csv`. It skips the paper figures and preserves both full-run reports.
+
 ## Outputs
 
 | Path | Expected contents |
 |---|---|
+| `outputs/timing/` | Neural timing, reading comparisons and reporting constructions in Notebooks 09–11. |
 | `outputs/erp/` | Observer-separated ERP metrics, trial assignments, resampling results, diagnostics, and figures. |
 | `outputs/spr/` | Natural Stories partitions, reader-level results, resampling outputs, audits, and figures. |
 | `outputs/synthesis/` | Locked cross-surface claim matrix and synthesis outputs. |
@@ -252,9 +267,15 @@ The verifier checks notebook source/executed identity, the integrated execution 
 
 `PASS` indicates that the declared computational criterion was satisfied. Scientific interpretation follows the claim status and analysis role recorded in the notebook, manuscript, and claim map.
 
+### Historical execution notes
+
+The saved original runs retain their kernel messages. Notebook 01 can encounter undefined correlations for constant waveforms during alignment. The code now skips those shifts and retains the original zero-shift fallback if none qualify. Notebook 02 and the secondary reading analysis encountered empty surprisal groups. These still fail the five-pair rule. The original clipped profile assigns zero there, while the signed diagnostic records an undefined slope. Notebook 04 and the secondary ERP analysis now specify the pandas row axis by name.
+
+A historical `CHECK` calls for scientific interpretation. Missing files and failed computational checks appear separately in the release verifier. The historical `CHECK` labels inside individual notebooks have their own criteria. In the [supporting diagnostics](supporting_same_profile/SUPPORTING_DIAGNOSTIC_SUMMARY.md), sign counts and median correlations can give different answers even when every file reproduces.
+
 ## Analysis scope
 
-This repository reproduces the analyses reported in the paper for the ERP CORE and Natural Stories measurement surfaces. Researchers interested in constructing comparable analyses on other datasets should consult the manuscript's Tier 0A and Tier 0B guidance, which specifies the required observer-level measurement structure and operator conditions.
+This repository reproduces the analyses reported in the paper for the ERP CORE, Natural Stories and UCL datasets. Researchers interested in constructing comparable analyses on other datasets should consult the manuscript's Tier 0A and Tier 0B guidance, which specifies the required observer-level measurement structure and operator conditions.
 
 The released analysis keeps the operator registries, predicted directions, measurement windows and lag positions, split and permutation procedures, transformation rules, eligibility criteria, and manuscript-facing checks fixed. Data locations and output locations are runtime configuration.
 

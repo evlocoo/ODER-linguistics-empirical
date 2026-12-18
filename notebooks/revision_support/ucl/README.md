@@ -2,11 +2,13 @@
 
 21 November 2026. Secondary analysis of previously collected self-paced reading times.
 
-## Two UCL questions
+## Three UCL questions
 
 **Notebook 06 asks whether the two-coordinate result recurs when both competing models are fitted in UCL.** Both models were fitted on UCL training readers. For each held-out UCL reader, measurements from one set of sentences predicted the profile on a disjoint set. The two-coordinate model reduced held-out squared error by **18.32%** compared with the best fitted one-dimensional model. See [Notebook 06](../../executed/06_UCL_Reading_Profile_Transfer_executed.ipynb).
 
 **Notebook 07 separately asks whether a rule fitted on Natural Stories transfers to UCL.** That comparison applies the Natural Stories rule to UCL readers. See [Notebook 07](../../executed/07_Reading_Profile_and_ERP_Comparisons_executed.ipynb).
+
+**[Notebook 11](../../executed/11_Middle_Position_and_Matched_Windows_executed.ipynb) asks what the middle measurement adds when both endpoints and pace are available.** This exploratory comparison uses the same reader folds and sentence partitions. The resulting 14.93% gain has a different denominator from the prespecified 18.32% gain.
 
 ## Results
 
@@ -36,7 +38,7 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python run.py inputs reproduced
 OPENBLAS_NUM_THREADS=1 python diagnostic_intervals.py inputs reproduced
 ```
 
-Compare `reproduced/results.json` with `output/results.json`. The saved sentence partitions allow independent checking. To use a previously downloaded publisher ZIP, run `python fetch_source.py --archive PATH_TO_PUBLISHER_ZIP`. The setup script verifies the archive checksum, then reconstructs the displayed words and the word-bearing predictor table locally. Source and predictor checksums and model revisions are in inputs/predictor_provenance.json. The source archive is linked in the protocol and fetch script. Optional regeneration of stimulus scores uses the scripts in scoring/, the model and tokenizer URLs in that JSON, and the listed Python packages. Original human response rows are available from the authors' supplement.
+Compare `reproduced/results.json` with `output/results.json`. The saved sentence partitions allow independent checking. To use a previously downloaded publisher ZIP, run `python fetch_source.py --archive PATH_TO_PUBLISHER_ZIP`. The setup script verifies the archive checksum, then reconstructs the displayed words and the word-bearing predictor table locally. Source and predictor checksums and model revisions are in inputs/predictor_provenance.json. The publisher archive URL is the `SOURCE` constant in [fetch_source.py](fetch_source.py). Only after setup will you find the publisher tables, their README, `inputs/displayed_words.tsv` and `inputs/predictors.tsv` here. Optional regeneration of stimulus scores uses the scripts in scoring/, the model and tokenizer URLs in that JSON, and the listed Python packages. Original human response rows are available from the authors' supplement.
 
 ## Numerical and inferential checks
 

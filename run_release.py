@@ -40,6 +40,10 @@ def require_data_root(variable: str) -> Path:
 
 
 def main() -> int:
+    if sys.platform == "win32":
+        # As in Notebook 09, give ZeroMQ a selector without a shutdown thread.
+        import asyncio
+        asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--secondary-only",
@@ -107,11 +111,12 @@ def main() -> int:
         figure_status = "SKIPPED"
         figure_message = "secondary-only execution"
 
-    report = ROOT / "reports" / "notebook_execution_report.csv"
+    prefix = "secondary_" if args.secondary_only else ""
+    report = ROOT / "reports" / f"{prefix}notebook_execution_report.csv"
     with report.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=["notebook", "stage", "status", "seconds", "executed_path", "message"])
         writer.writeheader(); writer.writerows(rows)
-    with (ROOT / "reports" / "paper_figure_generation_report.csv").open(
+    with (ROOT / "reports" / f"{prefix}paper_figure_generation_report.csv").open(
         "w", newline="", encoding="utf-8"
     ) as handle:
         writer = csv.DictWriter(handle, fieldnames=["status", "message"])

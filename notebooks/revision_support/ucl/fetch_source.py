@@ -6,7 +6,7 @@ import io
 from pathlib import Path
 import unicodedata
 from urllib.request import Request, urlopen
-from zipfile import ZIP_DEFLATED, ZipFile
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 SOURCE = 'https://static-content.springer.com/esm/art%3A10.3758%2Fs13428-012-0313-y/MediaObjects/13428_2012_313_MOESM1_ESM.zip'
 SHA = '797ae59b8d7aaf80dd1653910eae1643f2bcf79cdacaf1611ccd51dbfc628e30'
@@ -87,7 +87,9 @@ def prepare(body):
             for entry in src.infolist():
                 dst.writestr(entry, src.read(entry))
             for name, data in dict(files, **{'predictors.tsv': predictors}).items():
-                dst.writestr('external/ucl/inputs/' + name, data)
+                member = ZipInfo('external/ucl/inputs/' + name, date_time=(1980, 1, 1, 0, 0, 0))
+                member.create_system = 3
+                dst.writestr(member, data, compress_type=ZIP_DEFLATED)
     RAW.mkdir(parents=True, exist_ok=True)
     for directory in (RAW, HERE / 'inputs', earlier):
         for name, data in files.items():

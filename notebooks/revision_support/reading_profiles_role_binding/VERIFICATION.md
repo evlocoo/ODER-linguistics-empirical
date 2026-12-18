@@ -4,7 +4,7 @@ After the [one-time UCL setup](../../../README.md#quick-start-reproduce-the-revi
 
 The runner compares every field in eight reference files. The immediate result records the SHA-256 of the locally assembled UCL ZIP; the verifier compares this provenance field with the ZIP used for the current run. The archived checksum continues to identify the ZIP used for the original reference. JSON structures, string values, integer counts, and CSV dimensions must match; floating-point values use absolute tolerance 1e-8 and relative tolerance 1e-9. The analysis scripts additionally enforce their original scientific assertions. Small differences in numerical residuals across BLAS implementations are expected; a failed comparison stops the run.
 
-The source notebook calls the same runner and displays the full UCL summaries, simulation table, and comparison report. Its saved outputs are cleared. Generated results and logs belong in ignored `rerun/`, leaving the supplied references unchanged.
+The source notebook calls the same runner and presents selected UCL and simulation results. Links beside the tables lead to complete machine-readable references. The original calculations write to ignored `rerun/`. The separate [reporting analysis](../timing/README.md) checks the analytical constructions and exports their results under `notebooks/reproduced/timing/`.
 
 ## Recorded reproduction
 
@@ -47,7 +47,7 @@ The UCL runner now writes `sentence_splits.csv` with explicit LF line endings, p
 
 ## One-command referee workflow
 
-This historical record covers the earlier nine-stage runs. For the current eleven-stage workflow, follow the [empirical companion quick start](../../../README.md#quick-start-reproduce-the-revision).
+This historical record covers the earlier nine-stage runs. For the current twelve-stage workflow, follow the [empirical companion quick start](../../../README.md#quick-start-reproduce-the-revision).
 
 On December 2, 2026, the revision quick start was followed from a clean checkout in a fresh Windows / Python 3.12.16 environment:
 

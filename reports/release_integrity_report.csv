@@ -29,6 +29,12 @@ IDENTITY-07_Reading_Profile_and_ERP_Comparisons,notebook_source_identity,True,Tr
 SOURCE-09_Reading_Profiles_and_Role_Binding,source_notebook,True,True,PASS,computational
 EXECUTED-09_Reading_Profiles_and_Role_Binding,executed_notebook,clean,clean,PASS,computational
 IDENTITY-09_Reading_Profiles_and_Role_Binding,notebook_source_identity,True,True,PASS,computational
+SOURCE-10_Exact_Neural_Timing,source_notebook,True,True,PASS,computational
+EXECUTED-10_Exact_Neural_Timing,executed_notebook,clean,clean,PASS,computational
+IDENTITY-10_Exact_Neural_Timing,notebook_source_identity,True,True,PASS,computational
+SOURCE-11_Middle_Position_and_Matched_Windows,source_notebook,True,True,PASS,computational
+EXECUTED-11_Middle_Position_and_Matched_Windows,executed_notebook,clean,clean,PASS,computational
+IDENTITY-11_Middle_Position_and_Matched_Windows,notebook_source_identity,True,True,PASS,computational
 SOURCE-SECONDARY-01_Unrectified_ERP_Sensitivity,source_notebook,True,True,PASS,secondary sensitivity
 EXECUTED-SECONDARY-01_Unrectified_ERP_Sensitivity,executed_notebook,clean,clean,PASS,secondary sensitivity
 IDENTITY-SECONDARY-01_Unrectified_ERP_Sensitivity,notebook_source_identity,True,True,PASS,secondary sensitivity
@@ -169,4 +175,14 @@ CLAIM-SEC-ERP-RECT1,claim_manifest,source=present; outputs=present; status=PASS,
 CLAIM-SEC-SPR-CLIP1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,secondary sensitivity
 CLAIM-SEC-SPR-SIGNED1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,secondary sensitivity
 CLAIM-SEC-SPR-NOCLIP1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,selected-profile diagnostic
+CLAIM-K1,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,analytical example
+CLAIM-K2,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,construction
+CLAIM-D18a,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,exploratory
+CLAIM-D18b,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,finite construction
+CLAIM-J3a,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,exploratory
+CLAIM-J3b,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,diagnostic
+CLAIM-J5,claim_manifest,source=present; outputs=present; status=PASS,source present; outputs present; status=PASS,PASS,exploratory
 P3-TIE1,post_diagnostic_artifact,two sensitivity rows; generator present,recovered combined sensitivity export and generator; values within 1e-12,PASS,post-diagnostic; nonblocking
+TIMING-09,manuscript_and_saved_tables,matched,matched,PASS,computational
+TIMING-10,manuscript_and_saved_tables,matched,matched,PASS,computational
+TIMING-11,manuscript_and_saved_tables,matched,matched,PASS,computational

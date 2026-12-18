@@ -4,6 +4,8 @@ The design uses 160 simulated readers, 80 items, and 20 trials per reader at eac
 
 Differential response completion could erase the smaller effect even with many more participants.
 
+[Notebook 09](../../../executed/09_Reading_Profiles_and_Role_Binding_executed.ipynb) also derives the reporting threshold for choice accuracy. Its analytical deadline comparison uses delayed minus immediate success. The simulation here reports the opposite sign and calibrates the baseline on joint success.
+
 ## Experiment and estimand
 
 Readers receive the same brief sentence redisplay. At the first possible signal or after a masked delay, separate trials ask once for the agent–patient relation. The primary outcome is a correct response before the common response window closes. Define D as early minus delayed success. The construction gives a shared delayed success probability of .7036. Early success is .7225 under turnover and .6662305243 under continuing acquisition without loss. Thus the quantitative accounts differ by 5.627 percentage points, whereas each account's within-history change is smaller. No participant data entered the simulations.
@@ -43,11 +45,14 @@ Pilot the fixed-duration redisplay and response window, through both possible si
 
 ## Reproduction
 
-With Python 3, NumPy and SciPy installed, run from this directory:
+From this directory, use the revision environment and a fresh working copy, as the [integrated runner](../reproduce_all.py) does. Choose an unused destination each time. Both programs write beside their scripts, so running them here would overwrite the reference files.
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python simulate.py
-python validate.py
+python -c "import shutil; shutil.copytree('.', '../role-work')"
+python ../role-work/simulate.py
+python ../role-work/validate.py
 ```
 
-The frozen assumptions are in `plan.md`. The script writes `operating_characteristics.csv` and `run_metadata.json`; the validation script writes `variance_check.csv`. The string `null` in the model column denotes equal underlying choice accuracy. In pandas use `read_csv(..., keep_default_na=False)` to retain the label. Blank model-selection fields apply to the null generator. The numerical witness is the December 1 role-access timing example, reproduced in the project's existing verification companion.
+Compare the three generated files in `../role-work/` with the references here. The integrated workflow performs the numerical comparison automatically.
+
+The frozen assumptions are in `plan.md`. The script writes `operating_characteristics.csv` and `run_metadata.json`; the validation script writes `variance_check.csv`. The string `null` in the model column denotes equal underlying choice accuracy. In pandas use `read_csv(..., keep_default_na=False)` to retain the label. Blank model-selection fields apply to the null generator. The [original example](../inputs/role_witness/verify.py) supplies the two predicted contrasts.

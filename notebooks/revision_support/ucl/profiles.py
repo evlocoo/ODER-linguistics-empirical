@@ -44,7 +44,7 @@ def _aligned_indices(groups, positions, lag, exact):
 
 
 def build_profiles(frame, assignments, sentence_ids, reader_ids, *,
-                   mode="retained", transform="log", stimuli=None, min_pairs=5):
+                   mode="retained", transform="log", stimuli=None, min_pairs=5, return_slopes=False):
     """Return contrasts (partitions, A/B, readers, 2) and pair counts (..., 3).
 
     assignments[p,s] is 0 for side A, 1 for side B. Input reader and sentence
@@ -157,4 +157,7 @@ def build_profiles(frame, assignments, sentence_ids, reader_ids, *,
             ok = (n >= min_pairs) & (resid_xx > 1e-10*np.maximum(1, xx))
             np.divide(resid_xy, resid_xx, out=slopes[...,lag], where=ok)
         counts[...,lag] = n.astype(np.int64)
+    if return_slopes:  # Keep all three measurements for the endpoint comparison.
+        return slopes, counts
     return slopes @ CONTRASTS.T, counts
+

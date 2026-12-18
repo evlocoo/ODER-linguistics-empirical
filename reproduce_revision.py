@@ -26,6 +26,7 @@ STAGES = [
     ('Corrupt-output test', [f'{COMPANION}/test_verification_guard.py']),
     ('Vertical-blink correction test', [f'{SUPPORT}/vertical_blink/test_blink.py']),
     ('Vertical-blink estimates and intervals', [f'{SUPPORT}/vertical_blink/verify_statistics.py']),
+    ('Exact timing and matched reading analyses', ['notebooks/reproduce.py','10','11']),
     ('Root release verifier', ['verify_release.py']),
 ]
 

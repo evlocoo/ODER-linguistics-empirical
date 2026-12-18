@@ -10,7 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "notebooks/source"
-NUMBERS = ("05", "06", "07")
+NUMBERS = ("05", "06", "07", "10", "11")
 
 
 def execute(number, destination):
@@ -62,9 +62,9 @@ def main():
     if args.worker:
         execute(args.worker, args.output)
         return
-    selected = args.numbers or NUMBERS
+    selected = args.numbers or NUMBERS[:3]
     if any(number not in NUMBERS for number in selected):
-        parser.error("Choose from 05, 06, 07.")
+        parser.error("Choose from 05, 06, 07, 10, 11.")
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1",
                PYTHONDONTWRITEBYTECODE="1", MPLBACKEND="Agg")
     if (ROOT / "inputs/ucl/selfpacedreading.RT.txt").is_file():

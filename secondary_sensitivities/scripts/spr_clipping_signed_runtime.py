@@ -20,8 +20,9 @@ def raw_profile_details(group, transform):
     rt = _rt_transform(g["rt"].to_numpy(float), transform)
     item = g["item"].to_numpy()
     zone = g["zone"].to_numpy()
-    centered_s = s - np.nanmean(s)
-    variance = float(np.nanvar(s))
+    has_observations = np.isfinite(s).any()
+    centered_s = s - np.nanmean(s) if has_observations else np.full_like(s, np.nan)
+    variance = float(np.nanvar(s)) if has_observations else np.nan
     rows = []
     for lag in LAGS:
         shifted = np.full(len(rt), np.nan)
